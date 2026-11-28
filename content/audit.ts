@@ -1,0 +1,30 @@
+export const audit = {
+  eyebrow: "Free AI audit",
+  h1: "Free AI audit.",
+  lead: "30 minutes. We find the two or three workflows where an agent pays for itself fastest. Then we build a working demo on your data within 72 hours. No cost, no obligation.",
+  saasEyebrow: "Free scoping call",
+  saasH1: "Book a free scoping call.",
+  saasLead: "Tell us what you want to build. We scope it with you, send a fixed quote, and show weekly demos once we start.",
+  youGet: [
+    "A map of the work an agent can take off your team",
+    "An estimate of hours and cost saved",
+    "A recommendation for your first agent",
+    "A fixed quote",
+    "A working demo on your data within 72 hours",
+  ],
+  next: [
+    { n: "01", title: "The call", text: "30 minutes on your workflows, tools and volumes." },
+    { n: "02", title: "Demo in 72 hours", text: "A working agent handling your real examples." },
+    { n: "03", title: "You decide", text: "A fixed quote. No pressure, no lock-in." },
+  ],
+  work: [
+    { value: "support", label: "Customer support" },
+    { value: "operations", label: "Operations and documents" },
+    { value: "sales", label: "Sales and leads" },
+    { value: "calls", label: "Phone calls" },
+    { value: "reporting", label: "Reporting" },
+    { value: "other", label: "Something else" },
+  ],
+  volumes: ["Under 100 a month", "100–500 a month", "500–2,000 a month", "2,000–10,000 a month", "Over 10,000 a month", "Not sure yet"],
+  privacy: "We only use what you share to prepare your audit and demo.",
+} as const;

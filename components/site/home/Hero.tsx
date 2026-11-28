@@ -1,0 +1,69 @@
+import { Check } from "lucide-react";
+import { dayLog, heroInitialRows } from "@/content/agent-log";
+import { home } from "@/content/home";
+import { cta } from "@/content/site";
+import { AgentLog } from "../AgentLog";
+import { Eyebrow } from "../ui";
+import { AuditButton } from "../AuditButton";
+import { TalkToAgentButton } from "../TalkToAgentButton";
+
+export function Hero() {
+  const h = home.hero;
+  return (
+    <section data-hero aria-labelledby="hero-title" className="relative overflow-hidden pb-16 pt-10 md:pb-24 md:pt-16 lg:pb-28 lg:pt-20">
+      <div aria-hidden className="dot-grid pointer-events-none absolute inset-0" />
+      <div className="container-site relative grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
+        <div className="lg:col-span-7">
+          <Eyebrow dot="signal" as="p">{h.eyebrow}</Eyebrow>
+          <h1 id="hero-title" className="text-display mt-5 max-w-[12ch] text-white">
+            {h.h1}
+          </h1>
+          <p className="text-lead mt-6 max-w-[600px] text-body">{h.lead}</p>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <AuditButton location="hero">{cta.audit}</AuditButton>
+            <TalkToAgentButton />
+          </div>
+          <ul className="mt-8 flex flex-wrap gap-x-5 gap-y-2 font-mono text-[12px] font-medium uppercase tracking-[0.12em] text-slate">
+            {h.trust.map((t) => (
+              <li key={t} className="flex items-center gap-2">
+                <Check size={14} strokeWidth={2} aria-hidden className="text-signal" />
+                {t}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="lg:col-span-5">
+          <AgentLog
+            mode="live"
+            title="Agent log"
+            agentsLive={4}
+            rows={dayLog}
+            initialRows={heroInitialRows}
+            summary={h.logSummary}
+            caption="Illustrative activity"
+          />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function ProofStrip() {
+  return (
+    <section aria-label="Track record" className="border-y border-line bg-ink">
+      <ul className="container-site scroll-thin flex snap-x snap-mandatory overflow-x-auto py-5 lg:grid lg:grid-cols-5 lg:overflow-visible">
+        {home.proof.map((p, i) => (
+          <li
+            key={p}
+            className={`flex shrink-0 snap-start items-center gap-2.5 px-5 font-mono text-[12px] font-medium uppercase leading-relaxed tracking-[0.12em] text-slate first:ps-0 lg:shrink lg:px-5 ${
+              i > 0 ? "border-s border-line" : ""
+            }`}
+          >
+            <span aria-hidden className="inline-block size-1.5 shrink-0 rounded-full bg-signal" />
+            {p}
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
