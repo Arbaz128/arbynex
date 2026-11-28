@@ -35,12 +35,21 @@ test("audit form validates, delivers the lead to n8n and reveals step 2", async 
   await page.getByLabel("Work email", { exact: true }).fill("test@example.com");
   await page.locator("#f-company").fill("Example Co");
   await page.getByRole("checkbox", { name: "Customer support" }).check();
-  await page.getByLabel("Monthly volume").selectOption({ index: 2 });
+  // Custom select: open with the keyboard, move, choose.
+  const volume = page.getByRole("combobox", { name: /Monthly volume/ });
+  await volume.focus();
+  await page.keyboard.press("ArrowDown");
+  await expect(page.getByRole("listbox")).toBeVisible();
+  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("Enter");
+  await expect(volume).toContainText("100–500 a month");
+  await expect(page.getByRole("listbox")).toBeHidden();
   await page.getByRole("button", { name: "Send and pick a time" }).click();
 
   await expect(page.getByText(/Step 2: pick a time/)).toBeVisible();
   const lead = received.find((l) => l.email === "test@example.com");
   expect(lead).toMatchObject({ name: "Test Person", source: "website-audit-form", company: "Example Co" });
   expect(String(lead?.message)).toContain("Customer support");
+  expect(lead?.volume).toBe("100–500 a month");
   expect(lead?.submittedAt).toBeTruthy();
 });
