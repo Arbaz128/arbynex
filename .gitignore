@@ -46,3 +46,5 @@ next-env.d.ts
 /playwright-report/
 /blob-report/
 /.lighthouseci/
+/docs/rebuild/screens/
+/docs/rebuild/lh-*.json

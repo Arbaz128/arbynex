@@ -82,5 +82,19 @@ Deploy: Vercel (unchanged). Add the env vars from `.env.example` in project sett
 2. A real voice-agent demo line on the Voice Agent page.
 3. An insights section with real teardown write-ups (the "teardown" LinkedIn offer) to feed search and AI citations.
 
-## 8. QA results
-(Filled in after the QA run.)
+## 8. QA results (28 Nov 2026, production build)
+| Check | Result |
+|---|---|
+| `build`, `typecheck`, `lint`, copy check | Pass, zero errors |
+| Unit tests (`lib/savings.ts`) | 5/5 pass |
+| Playwright (20 routes + 404 + nav, mobile menu, tabs, FAQ, calculator, chat demo mode, audit form) | 29/29 pass (`PW_CHANNEL=chrome npm run test:e2e`) |
+| axe (WCAG 2.2 AA) on every route | 0 violations |
+| Horizontal overflow at 375/768/1280/1440 | None after fix |
+| Screenshots | `docs/rebuild/screens/` (not committed; regenerate with `node tests/e2e/screens.mjs`) |
+| Initial JS, gzipped | Home 222 KB, agent page 220 KB, pricing 219 KB, audit 217 KB. About 150 KB of that is the React 19 + Next.js runtime; site code is ~50 KB. Chat, calculator and Cal.com are lazy. **Above the 150 KB target.** |
+| Lighthouse | **Not run**: the C: drive ran out of space while downloading Lighthouse. Run `npx lighthouse http://localhost:3000 --form-factor=mobile` after freeing space. |
+
+Known gaps against the brief:
+- Case studies are typed TS (`content/cases.ts`), not MDX. Same content model, simpler build.
+- Motion library not used: every animation is CSS (smaller bundle).
+- `/audit` renders on demand (it reads `?type=saas`); all other marketing pages are static.
