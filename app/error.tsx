@@ -19,7 +19,7 @@ export default function Error({ error, reset }: { error: Error & { digest?: stri
       </p>
       <h1 className="text-h2 mt-4 text-white">Something went wrong.</h1>
       <p className="mt-4 max-w-[440px] text-body">
-        This page hit an unexpected error. Try again, and if it keeps happening, email hello@arbynex.com.
+        This page hit an unexpected error. Try again, and if it keeps happening, email arbaz@arbynex.com.
       </p>
       <div className="mt-8 flex flex-col gap-3 sm:flex-row">
         <button type="button" onClick={() => reset()} className={buttonClass("primary")}>

@@ -36,7 +36,7 @@ See section 8 (filled after the QA run).
 - [ ] Optional: voice demo number → `NEXT_PUBLIC_VOICE_DEMO_NUMBER`
 - [ ] Real testimonials (with `approved: true`) when available
 - [ ] Decide whether `/demo` stays public (it is out of the sitemap)
-- [ ] The `hello@arbynex.com` mailbox must exist (it replaced the old Gmail address)
+- [ ] The `arbaz@arbynex.com` mailbox must exist (it replaced the old Gmail address)
 
 ## 4. Every TODO(arbaz)
 | File | Line | Item |

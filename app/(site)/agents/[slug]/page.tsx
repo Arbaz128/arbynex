@@ -69,7 +69,7 @@ export default async function AgentPage({ params }: PageProps<"/agents/[slug]">)
                 <span className="text-[19px] font-semibold tracking-[-0.02em] text-white">{a.name}</span>
               </span>
             </ViewTransition>
-            <h1 id="page-title" className="text-display mt-5 text-white">
+            <h1 id="page-title" className="text-page mt-5 text-white">
               {a.h1}
             </h1>
           </>

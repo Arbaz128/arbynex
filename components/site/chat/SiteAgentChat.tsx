@@ -3,7 +3,8 @@
 import { useChat } from "@ai-sdk/react";
 import { DefaultChatTransport, type UIMessage } from "ai";
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
-import { ArrowUp } from "lucide-react";
+import { ArrowRight, ArrowUp, CalendarCheck, ScrollText, X } from "lucide-react";
+import { LogoMark } from "../Logo";
 import type { LogRow } from "@/content/agent-log";
 import { calUrl } from "@/content/site";
 import { track } from "@/lib/analytics";
@@ -25,7 +26,16 @@ const clock = (withSeconds = true) =>
 
 const MAX_TURNS = 12;
 
-export function SiteAgentChat({ layout = "panel", source }: { layout?: "panel" | "sheet"; source: string }) {
+export function SiteAgentChat({
+  layout = "panel",
+  source,
+  onClose,
+}: {
+  layout?: "panel" | "sheet";
+  source: string;
+  /** Sheet only: renders a close button in the chat header. */
+  onClose?: () => void;
+}) {
   const [demoMode, setDemoMode] = useState(false);
   const [demoBubbles, setDemoBubbles] = useState<Bubble[]>([]);
   const [demoLog, setDemoLog] = useState<LogRow[]>([]);
@@ -162,115 +172,199 @@ export function SiteAgentChat({ layout = "panel", source }: { layout?: "panel" |
   };
 
   const sheet = layout === "sheet";
+  const logPanel = (
+    <AgentLog
+      rows={logRows.length ? logRows : [{ time: "--:--", state: "done", agent: "Site agent", action: "Waiting for your first message" }]}
+      mode="feed"
+      title="Agent log · this conversation"
+      caption={demoMode ? "Demo mode: scripted example" : "Live: every step this agent takes"}
+      maxRows={sheet ? 4 : 8}
+      compact={sheet}
+      showLive={!demoMode}
+    />
+  );
 
   return (
-    <div className={sheet ? "flex h-full flex-col" : "grid gap-4 lg:grid-cols-12"}>
-      <div className={`flex flex-col rounded-[16px] border border-line bg-graphite ${sheet ? "min-h-0 flex-1" : "h-[560px] lg:col-span-7"}`}>
-        <div className="flex items-center justify-between gap-3 border-b border-line px-5 py-3.5">
-          <span className="font-mono text-[12px] font-medium uppercase tracking-[0.13em] text-slate">ARBYNEX site agent</span>
-          {demoMode ? (
-            <span className="rounded-full border border-amber/50 px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.1em] text-amber">Demo mode: scripted example</span>
-          ) : (
-            <span className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.1em] text-signal">
-              <span className="inline-block size-2 rounded-full bg-signal" aria-hidden />
-              Online
-            </span>
-          )}
-        </div>
-
-        <div ref={scrollRef} className="scroll-thin min-h-0 flex-1 space-y-4 overflow-y-auto px-5 py-5">
-          {bubbles.length === 0 && (
-            <div className="rounded-[12px] border border-agent-border bg-agent-fill px-4 py-3 text-[15px] leading-relaxed text-white">
-              Hi. I can explain what an agent could do for your business, estimate savings, or book your free audit. What does your team spend the most time on?
-            </div>
-          )}
-          {bubbles.map((b) => (
-            <div key={b.id} className={b.role === "user" ? "flex flex-col items-end" : "flex flex-col items-start"}>
-              <div
-                className={`max-w-[88%] whitespace-pre-wrap rounded-[12px] px-4 py-3 text-[15px] leading-relaxed ${
-                  b.role === "user" ? "border border-line bg-ink text-white" : "border border-agent-border bg-agent-fill text-white"
-                }`}
-              >
-                {b.text}
-                {b.booking && (
-                  <a href={calUrl()} target={calUrl().startsWith("http") ? "_blank" : undefined} rel="noopener" className="mt-3 flex min-h-11 w-fit items-center rounded-[10px] bg-signal px-4 font-semibold text-ink">
-                    Pick a time
-                  </a>
-                )}
-              </div>
-              <span className="mt-1 font-mono text-[11px] text-slate tabular">
-                {b.role === "user" ? "You" : "Agent"} · {b.time}
-              </span>
-            </div>
-          ))}
-          {busy && status === "submitted" && <p className="font-mono text-[12px] text-slate">Agent is thinking…</p>}
-        </div>
-
-        {bubbles.length === 0 && (
-          <div className="flex flex-wrap gap-2 px-5 pb-3">
-            {suggestedPrompts.map((p) => (
-              <button
-                key={p}
-                type="button"
-                onClick={() => send(p)}
-                className="min-h-11 rounded-full border border-line px-3.5 text-left text-[14px] text-body hover:border-line-strong hover:text-white"
-              >
-                {p}
-              </button>
-            ))}
+    <div className={sheet ? "flex h-full min-h-0 flex-col" : "grid gap-4 lg:grid-cols-12"}>
+      <div
+        className={`flex min-h-0 flex-col overflow-hidden ${
+          sheet ? "flex-1 bg-ink" : "h-[580px] rounded-[16px] border border-line bg-graphite lg:col-span-7"
+        }`}
+      >
+        {/* Header: identity, status, actions */}
+        <div className={`flex items-center gap-3 border-b border-line ${sheet ? "px-4 py-3" : "px-5 py-3.5"}`}>
+          <span className="flex size-10 shrink-0 items-center justify-center rounded-full border border-agent-border bg-agent-fill">
+            <LogoMark size={22} title={null} />
+          </span>
+          <div className="min-w-0 flex-1">
+            <p className="truncate text-[15px] font-semibold text-white">ARBYNEX agent</p>
+            {demoMode ? (
+              <p className="flex items-center gap-1.5 truncate text-[12px] text-amber">
+                <span className="inline-block size-1.5 shrink-0 rounded-full bg-amber" aria-hidden />
+                Demo mode: scripted example
+              </p>
+            ) : (
+              <p className="flex items-center gap-1.5 truncate text-[12px] text-slate">
+                <span className="inline-block size-1.5 shrink-0 rounded-full bg-signal" aria-hidden />
+                Online · replies in seconds
+              </p>
+            )}
           </div>
-        )}
-
-        <form onSubmit={onSubmit} className="flex items-center gap-2 border-t border-line p-3">
-          <label htmlFor={`agent-input-${layout}`} className="sr-only">
-            Message the ARBYNEX site agent
-          </label>
-          <input
-            ref={inputRef}
-            id={`agent-input-${layout}`}
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            maxLength={1200}
-            autoComplete="off"
-            disabled={atLimit}
-            placeholder={atLimit ? "Chat limit reached. Book your audit below." : "Ask about pricing, agents or your audit"}
-            className="h-11 min-w-0 flex-1 rounded-[10px] border border-line bg-ink px-3.5 text-[15px] text-white placeholder:text-slate focus:border-signal focus:outline-none"
-          />
           <button
-            type="submit"
-            disabled={busy || !input.trim() || atLimit}
-            aria-label="Send"
-            className="flex size-11 shrink-0 items-center justify-center rounded-[10px] bg-signal text-ink disabled:opacity-40"
+            type="button"
+            onClick={() => setShowLog((v) => !v)}
+            aria-expanded={showLog}
+            aria-label={showLog ? "Hide agent log" : "Show agent log"}
+            title={showLog ? "Hide agent log" : "Show agent log"}
+            className={`flex size-10 shrink-0 items-center justify-center rounded-[10px] border transition-colors ${
+              showLog ? "border-agent-border bg-agent-fill text-signal" : "border-line text-slate hover:border-line-strong hover:text-white"
+            } ${sheet ? "" : "lg:hidden"}`}
           >
-            <ArrowUp size={18} strokeWidth={2} aria-hidden />
+            <ScrollText size={18} strokeWidth={1.5} aria-hidden />
           </button>
+          {onClose && (
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close agent"
+              className="flex size-10 shrink-0 items-center justify-center rounded-[10px] border border-line text-white transition-colors hover:border-line-strong"
+            >
+              <X size={18} strokeWidth={1.5} aria-hidden />
+            </button>
+          )}
+        </div>
+
+        {/* Collapsible log: sheet, and the panel below lg */}
+        {showLog && <div className={`border-b border-line p-3 ${sheet ? "" : "lg:hidden"}`}>{logPanel}</div>}
+
+        {/* Messages */}
+        <div ref={scrollRef} className={`scroll-thin min-h-0 flex-1 overflow-y-auto py-5 ${sheet ? "px-4" : "px-5"}`}>
+          <ol className="flex flex-col gap-4">
+            {bubbles.length === 0 && (
+              <li className="flex items-end gap-2.5">
+                <AgentAvatar />
+                <div className="max-w-[85%] rounded-[14px] rounded-bl-[4px] border border-agent-border bg-agent-fill px-4 py-3 text-[15px] leading-relaxed text-white">
+                  Hi. I can explain what an agent could do for your business, estimate savings, or book your free audit. What does your team spend the most time on?
+                </div>
+              </li>
+            )}
+            {bubbles.map((b) =>
+              b.role === "user" ? (
+                <li key={b.id} className="flex flex-col items-end">
+                  <div
+                    className={`max-w-[85%] whitespace-pre-wrap rounded-[14px] rounded-br-[4px] border border-line px-4 py-3 text-[15px] leading-relaxed text-white ${
+                      sheet ? "bg-graphite" : "bg-ink"
+                    }`}
+                  >
+                    {b.text}
+                  </div>
+                  <span className="mt-1.5 font-mono text-[11px] text-slate tabular">You · {b.time}</span>
+                </li>
+              ) : (
+                <li key={b.id} className="flex flex-col items-start">
+                  <div className="flex w-full items-end gap-2.5">
+                    <AgentAvatar />
+                    <div className="max-w-[85%] whitespace-pre-wrap rounded-[14px] rounded-bl-[4px] border border-agent-border bg-agent-fill px-4 py-3 text-[15px] leading-relaxed text-white">
+                      {b.text}
+                      {b.booking && (
+                        <a
+                          href={calUrl()}
+                          target={calUrl().startsWith("http") ? "_blank" : undefined}
+                          rel="noopener"
+                          className="mt-3 flex min-h-11 w-fit items-center gap-2 rounded-[10px] bg-signal px-4 font-semibold text-ink transition-colors hover:bg-signal-hover"
+                        >
+                          <CalendarCheck size={16} strokeWidth={2} aria-hidden />
+                          Pick a time
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                  <span className="ms-[42px] mt-1.5 font-mono text-[11px] text-slate tabular">Agent · {b.time}</span>
+                </li>
+              ),
+            )}
+            {busy && status === "submitted" && (
+              <li className="flex items-end gap-2.5">
+                <AgentAvatar />
+                <span role="status" aria-label="Agent is typing" className="flex gap-1 rounded-[14px] rounded-bl-[4px] border border-agent-border bg-agent-fill px-4 py-3.5">
+                  <span className="typing-dot inline-block size-1.5 rounded-full bg-signal" />
+                  <span className="typing-dot inline-block size-1.5 rounded-full bg-signal [animation-delay:150ms]" />
+                  <span className="typing-dot inline-block size-1.5 rounded-full bg-signal [animation-delay:300ms]" />
+                </span>
+              </li>
+            )}
+          </ol>
+
+          {bubbles.length === 0 && (
+            <div className="mt-6 ps-[42px]">
+              <p className="mb-2.5 font-mono text-[11px] uppercase tracking-[0.12em] text-slate">Try asking</p>
+              <ul className={sheet ? "grid gap-2" : "flex flex-wrap gap-2"}>
+                {suggestedPrompts.map((p) => (
+                  <li key={p}>
+                    <button
+                      type="button"
+                      onClick={() => send(p)}
+                      className={`group flex min-h-11 items-center gap-2 border border-line text-left text-[14px] text-body transition-colors hover:border-agent-border hover:bg-agent-fill hover:text-white ${
+                        sheet ? "w-full justify-between rounded-[10px] px-3.5 py-2.5" : "rounded-full px-3.5"
+                      }`}
+                    >
+                      {p}
+                      {sheet && <ArrowRight size={16} strokeWidth={1.5} aria-hidden className="shrink-0 text-slate group-hover:text-signal" />}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+
+        {/* Composer */}
+        <form onSubmit={onSubmit} className="border-t border-line p-3">
+          <div className="flex items-center gap-2 rounded-[12px] border border-line bg-ink p-1.5 ps-3.5 transition-colors focus-within:border-signal">
+            <label htmlFor={`agent-input-${layout}`} className="sr-only">
+              Message the ARBYNEX site agent
+            </label>
+            <input
+              ref={inputRef}
+              id={`agent-input-${layout}`}
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              maxLength={1200}
+              autoComplete="off"
+              disabled={atLimit}
+              placeholder={atLimit ? "Chat limit reached. Book your audit." : "Ask about pricing, agents or your audit"}
+              className="h-10 min-w-0 flex-1 bg-transparent text-[15px] text-white placeholder:text-slate focus:outline-none"
+            />
+            <button
+              type="submit"
+              disabled={busy || !input.trim() || atLimit}
+              aria-label="Send"
+              className="flex size-10 shrink-0 items-center justify-center rounded-[10px] bg-signal text-ink transition-colors hover:bg-signal-hover disabled:bg-line disabled:text-slate"
+            >
+              <ArrowUp size={18} strokeWidth={2} aria-hidden />
+            </button>
+          </div>
+          {sheet && (
+            <p className="mt-2.5 px-1 text-[12px] leading-relaxed text-slate">
+              Live AI agent. It only knows what&apos;s on this site. Don&apos;t share sensitive information.
+            </p>
+          )}
         </form>
         <p className="sr-only" aria-live="polite">
           {announce}
         </p>
       </div>
 
-      <div className={sheet ? "mt-3" : "lg:col-span-5"}>
-        <button
-          type="button"
-          onClick={() => setShowLog((s) => !s)}
-          aria-expanded={showLog}
-          className={`mb-3 min-h-11 rounded-[10px] border border-line px-4 font-mono text-[12px] uppercase tracking-[0.12em] text-slate ${sheet ? "" : "lg:hidden"}`}
-        >
-          {showLog ? "Hide agent log" : "Show agent log"}
-        </button>
-        <div className={showLog ? "block" : sheet ? "hidden" : "hidden lg:block"}>
-          <AgentLog
-            rows={logRows.length ? logRows : [{ time: clock(false), state: "done", agent: "Site agent", action: "Waiting for your first message" }]}
-            mode="feed"
-            title="Agent log · this conversation"
-            caption={demoMode ? "Demo mode: scripted example" : "Live: every step this agent takes"}
-            maxRows={sheet ? 4 : 8}
-            compact={sheet}
-          />
-        </div>
-      </div>
+      {!sheet && <div className="hidden lg:col-span-5 lg:block">{logPanel}</div>}
     </div>
+  );
+}
+
+function AgentAvatar() {
+  return (
+    <span aria-hidden className="flex size-8 shrink-0 items-center justify-center rounded-full border border-agent-border bg-agent-fill">
+      <LogoMark size={16} title={null} />
+    </span>
   );
 }
 

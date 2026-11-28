@@ -21,7 +21,7 @@ export const site = {
     linkedin: "https://www.linkedin.com/in/muhammad-arbaz-asif",
   },
   contact: {
-    email: "hello@arbynex.com",
+    email: "arbaz@arbynex.com",
     linkedinFounder: "https://www.linkedin.com/in/muhammad-arbaz-asif",
     linkedinCompany: "https://www.linkedin.com/company/arbynex",
   },

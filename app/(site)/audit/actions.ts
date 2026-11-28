@@ -78,7 +78,7 @@ export async function submitAudit(_prev: AuditState, formData: FormData): Promis
 
   const limited = await formPerIp.limit(ip);
   if (!limited.success) {
-    return { status: "error", message: "Too many submissions from this network. Please email hello@arbynex.com.", fieldErrors: { form: "rate" }, values };
+    return { status: "error", message: "Too many submissions from this network. Please email arbaz@arbynex.com.", fieldErrors: { form: "rate" }, values };
   }
 
   const parsed = schema.safeParse(raw);

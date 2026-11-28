@@ -44,7 +44,7 @@ export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
           <nav aria-label="Breadcrumb" className="font-mono text-[12px] uppercase tracking-[0.12em] text-slate">
             <Link href="/work" className="hover:text-white">Work</Link> <span aria-hidden>/</span> {c.name}
           </nav>
-          <h1 id="page-title" className="text-display mt-5 text-white">{c.name}</h1>
+          <h1 id="page-title" className="text-page mt-5 text-white">{c.name}</h1>
           <p className="text-lead mt-6 max-w-[680px] text-body">{c.summary}</p>
           <ul className="mt-8 flex flex-wrap gap-2">
             {c.stack.map((s) => (

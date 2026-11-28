@@ -42,7 +42,7 @@ export default function PricingPage() {
         <div className="container-site">
           <div className="max-w-[760px]">
             <Eyebrow surface="paper">{home.pricing.eyebrow}</Eyebrow>
-            <h1 id="page-title" className="text-display mt-5 text-ink">{home.pricing.h2}</h1>
+            <h1 id="page-title" className="text-page mt-5 text-ink">{home.pricing.h2}</h1>
             <p className="text-lead mt-6 text-slate-deep">{home.pricing.lead}</p>
           </div>
           <div className="mt-14">

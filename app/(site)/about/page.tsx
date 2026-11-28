@@ -40,7 +40,7 @@ export default function AboutPage() {
           <div className="md:col-span-7">
             <Logo height={30} />
             <p className="text-label mt-3 text-slate">{site.category}</p>
-            <h1 id="page-title" className="text-display mt-10 text-white">Built properly. Run for you.</h1>
+            <h1 id="page-title" className="text-page mt-10 text-white">Built properly. Run for you.</h1>
             <p className="text-lead mt-6 max-w-[620px] text-body">{home.founder.copy}</p>
             {/* TODO(arbaz): confirm location line */}
             <p className="mt-6 font-mono text-[12px] uppercase tracking-[0.12em] text-slate">{site.locationLine}</p>

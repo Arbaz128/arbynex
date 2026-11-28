@@ -26,7 +26,7 @@ export default async function AuditPage({ searchParams }: PageProps<"/audit">) {
         <div className="container-site relative grid gap-12 lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-5">
             <Eyebrow dot="signal">{saas ? audit.saasEyebrow : audit.eyebrow}</Eyebrow>
-            <h1 id="page-title" className="text-display mt-5 text-white">
+            <h1 id="page-title" className="text-page mt-5 text-white">
               {saas ? audit.saasH1 : audit.h1}
             </h1>
             <p className="text-lead mt-6 text-body">{saas ? audit.saasLead : audit.lead}</p>
