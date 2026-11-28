@@ -95,9 +95,12 @@ export async function POST(request: NextRequest) {
         Authorization: `Bearer ${process.env.GROQ_API_KEY}`,
       },
       body: JSON.stringify({
-        model: "llama-3.3-70b-versatile",
+        // llama-3.3-70b-versatile was retired by Groq; gpt-oss-120b with low reasoning effort replaces it.
+        model: process.env.GROQ_MODEL || "openai/gpt-oss-120b",
+        reasoning_effort: "low",
+        include_reasoning: false,
         temperature: 0.5,
-        max_tokens: 320,
+        max_tokens: 900,
         messages: [
           { role: "system", content: buildSystemPrompt(timeZone || "UTC") },
           ...(messages ?? []).filter(

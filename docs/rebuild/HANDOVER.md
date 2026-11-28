@@ -22,6 +22,12 @@ Kept untouched: `/admin`, `/api/admin/*`, `/demo`, `/api/chat`, `/api/contact`.
 ## 2. Scores
 See section 8 (filled after the QA run).
 
+## 2b. What works today with the current .env
+- **Site agent is live** on Groq (`openai/gpt-oss-120b`) using your existing `GROQ_API_KEY`; it switches to Anthropic as soon as `ANTHROPIC_API_KEY` is set. Tested: real replies and tool calls (`get_pricing`).
+- **/demo bot fixed**: Groq retired `llama-3.3-70b-versatile`, so /demo now uses `openai/gpt-oss-120b` too.
+- **Leads**: audit form and site-agent leads go to your n8n `contact` webhook (`N8N_BASE_URL/webhook/contact`, payload per docs/n8n-setup.md §4) and by email once Resend is set. If both fail in production, the visitor sees a clear message with the email address.
+- **Booking**: without a Cal.com link, "Pick a time" opens /audit.
+
 ## 3. What Arbaz must provide
 - [ ] Confirm the founder photo in `public/arbaz-photo.jpeg` is the one to use (it is used on Home and About)
 - [ ] WhatsApp number → `NEXT_PUBLIC_WHATSAPP_NUMBER` (links stay hidden until set)
@@ -73,7 +79,7 @@ cp .env.example .env.local   # fill what you have; everything degrades gracefull
 npm run dev                  # http://localhost:3000
 npm run build && npm start   # production build
 npm test                     # savings formula unit tests
-npx playwright install chromium && npm run test:e2e   # routes, H1, axe, nav, tabs, FAQ, calculator, chat demo, audit form
+PW_CHANNEL=chrome npm run test:e2e   # isolated: no AI keys, mock n8n on :3199; checks routes, axe, nav, tabs, FAQ, calculator, chat demo, audit lead delivery
 ```
 Deploy: Vercel (unchanged). Add the env vars from `.env.example` in project settings. No DNS changes needed.
 

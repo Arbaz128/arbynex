@@ -73,19 +73,47 @@ export async function sendLeadEmails(opts: {
   }
 }
 
-/** Forwards the lead to the existing n8n pipeline when configured. Never throws. */
-export async function forwardToN8n(payload: Record<string, unknown>): Promise<void> {
-  const url = process.env.N8N_CONTACT_WEBHOOK_URL;
+/** n8n "contact" webhook: N8N_CONTACT_WEBHOOK_URL, or N8N_BASE_URL + /webhook/contact (docs/n8n-setup.md §4). */
+function n8nContactUrl(): string | null {
+  if (process.env.N8N_CONTACT_WEBHOOK_URL) return process.env.N8N_CONTACT_WEBHOOK_URL;
+  const base = process.env.N8N_BASE_URL?.replace(/\/$/, "");
+  return base ? `${base}/webhook/contact` : null;
+}
+
+/**
+ * Forwards the lead to the existing n8n pipeline (Google Sheet "Inbound").
+ * Sends the documented fields (name, email, phone, message, source, submittedAt)
+ * plus the structured extras. Returns true when n8n accepted it. Never throws.
+ */
+export async function forwardToN8n(lead: {
+  name: string;
+  email: string;
+  message: string;
+  source: string;
+  extra?: Record<string, unknown>;
+}): Promise<boolean> {
+  const url = n8nContactUrl();
   const token = process.env.N8N_WEBHOOK_TOKEN;
-  if (!url || !token) return;
+  if (!url || !token) return false;
   try {
-    await fetch(url, {
+    const res = await fetch(url, {
       method: "POST",
       headers: { "Content-Type": "application/json", "x-n8n-token": token },
-      body: JSON.stringify(payload),
+      body: JSON.stringify({
+        name: lead.name,
+        email: lead.email,
+        phone: "",
+        message: lead.message,
+        source: lead.source,
+        submittedAt: new Date().toISOString(),
+        ...lead.extra,
+      }),
       signal: AbortSignal.timeout(8000),
     });
+    if (!res.ok) console.error(`[n8n] contact webhook returned ${res.status}`);
+    return res.ok;
   } catch (err) {
     console.error("[n8n] forward failed", err);
+    return false;
   }
 }

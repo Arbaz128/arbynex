@@ -51,16 +51,16 @@ export function Hero() {
 export function ProofStrip() {
   return (
     <section aria-label="Track record" className="border-y border-line bg-ink">
-      <ul className="container-site scroll-thin flex snap-x snap-mandatory overflow-x-auto py-5 xl:grid xl:grid-cols-5 xl:overflow-visible">
+      <ul className="container-site scroll-thin flex snap-x snap-mandatory overflow-x-auto xl:grid xl:grid-cols-5 xl:overflow-visible">
         {home.proof.map((p, i) => (
           <li
             key={p}
-            className={`flex shrink-0 snap-start items-center gap-2.5 px-5 font-mono text-[12px] font-medium uppercase leading-relaxed tracking-[0.12em] text-slate first:ps-0 xl:shrink xl:px-5 ${
-              i > 0 ? "border-s border-line" : ""
+            className={`flex shrink-0 snap-start items-start gap-2.5 whitespace-nowrap py-5 pe-6 font-mono text-[12px] font-medium uppercase leading-[1.7] tracking-[0.1em] text-slate xl:min-w-0 xl:whitespace-normal xl:py-6 xl:pe-5 ${
+              i > 0 ? "border-s border-line ps-6 xl:ps-5" : ""
             }`}
           >
-            <span aria-hidden className="inline-block size-1.5 shrink-0 rounded-full bg-signal" />
-            {p}
+            <span aria-hidden className="mt-[0.6em] inline-block size-1.5 shrink-0 rounded-full bg-signal" />
+            <span className="text-balance">{p}</span>
           </li>
         ))}
       </ul>

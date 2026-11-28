@@ -3,6 +3,7 @@
 import { headers } from "next/headers";
 import { z } from "zod";
 import { audit } from "@/content/audit";
+import { site } from "@/content/site";
 import { forwardToN8n, sendLeadEmails } from "@/lib/email";
 import { formPerIp } from "@/lib/ratelimit";
 
@@ -114,15 +115,45 @@ export async function submitAudit(_prev: AuditState, formData: FormData): Promis
     referrer: d.referrer,
   };
 
-  await Promise.all([
+  const message = [
+    `${lead.type} request`,
+    `Company: ${d.company}${d.website ? ` (${d.website})` : ""}`,
+    `Work: ${workLabels.join(", ")}`,
+    d.volume && `Volume: ${d.volume}`,
+    d.tools && `Tools: ${d.tools}`,
+    d.notes && `Notes: ${d.notes}`,
+  ]
+    .filter(Boolean)
+    .join("\n");
+
+  const [emailed, forwarded] = await Promise.all([
     sendLeadEmails({
       subject: `New ${lead.type} request: ${d.name} (${d.company})`,
       replyTo: d.email,
       lead,
       autoReply: { to: d.email, name: d.name },
     }),
-    forwardToN8n({ source: "audit_form", ...lead, submittedAt: new Date().toISOString() }),
+    forwardToN8n({
+      name: d.name,
+      email: d.email,
+      message,
+      source: d.type === "saas" ? "website-saas-form" : "website-audit-form",
+      extra: lead,
+    }),
   ]);
+
+  if (!emailed && !forwarded) {
+    // Never lose a lead silently: it is in the server logs, and the visitor gets a direct contact.
+    console.error("[audit] lead not delivered (email and n8n both unavailable)", JSON.stringify(lead));
+    if (process.env.NODE_ENV === "production") {
+      return {
+        status: "error",
+        message: `We couldn't send your request just now. Please email ${site.contact.email} and we'll reply the same day.`,
+        fieldErrors: { form: "delivery" },
+        values,
+      };
+    }
+  }
 
   return { status: "success", name: d.name, email: d.email };
 }

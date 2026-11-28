@@ -7,6 +7,7 @@ import {
   type UIMessage,
 } from "ai";
 import { anthropic } from "@ai-sdk/anthropic";
+import { groq } from "@ai-sdk/groq";
 import { siteAgentPrompt } from "@/content/site-agent-prompt";
 import { siteAgentTools } from "@/lib/agent-tools";
 import { agentGlobalDaily, agentPerIp, clientIp } from "@/lib/ratelimit";
@@ -25,8 +26,20 @@ function textOf(m: UIMessage): string {
   return m.parts.map((p) => (p.type === "text" ? p.text : "")).join(" ").trim();
 }
 
+/**
+ * Anthropic (SITE_AGENT_MODEL, default claude-haiku-5-5) when ANTHROPIC_API_KEY is set,
+ * otherwise Groq (GROQ_MODEL, default openai/gpt-oss-120b) when GROQ_API_KEY is set.
+ * With neither key the client falls back to the labelled scripted demo mode.
+ */
+function pickModel() {
+  if (process.env.ANTHROPIC_API_KEY) return anthropic(process.env.SITE_AGENT_MODEL || "claude-haiku-5-5");
+  if (process.env.GROQ_API_KEY) return groq(process.env.GROQ_MODEL || "openai/gpt-oss-120b");
+  return null;
+}
+
 export async function POST(req: Request) {
-  if (!process.env.ANTHROPIC_API_KEY) return demo("no_key");
+  const model = pickModel();
+  if (!model) return demo("no_key");
 
   let messages: UIMessage[];
   try {
@@ -50,12 +63,14 @@ export async function POST(req: Request) {
 
   try {
     const result = streamText({
-      model: anthropic(process.env.SITE_AGENT_MODEL || "claude-haiku-5-5"),
+      model,
       system: siteAgentPrompt,
       messages: await convertToModelMessages(messages),
       tools: siteAgentTools(summary),
       stopWhen: isStepCount(4),
-      maxOutputTokens: 400,
+      // gpt-oss on Groq counts reasoning tokens in the budget, so give it more room and low effort.
+      maxOutputTokens: process.env.ANTHROPIC_API_KEY ? 400 : 1200,
+      providerOptions: { groq: { reasoningEffort: "low", reasoningFormat: "hidden" } },
     });
     return createUIMessageStreamResponse({ stream: toUIMessageStream({ stream: result.stream }) });
   } catch (err) {

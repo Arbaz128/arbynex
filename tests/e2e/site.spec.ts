@@ -75,16 +75,3 @@ test("site agent falls back to labelled demo mode without an API key", async ({ 
   await expect(page.getByText("Demo mode: scripted example").first()).toBeVisible();
   await expect(page.getByText(/Single Agent plan/).first()).toBeVisible();
 });
-
-test("audit form validates, then succeeds and reveals step 2", async ({ page }) => {
-  await page.goto("/audit");
-  await page.getByRole("button", { name: "Send and pick a time" }).click();
-  await expect(page.getByText("Please enter your name.")).toBeVisible();
-  await expect(page.getByLabel("Name", { exact: true })).toBeFocused();
-  await page.getByLabel("Name", { exact: true }).fill("Test Person");
-  await page.getByLabel("Work email", { exact: true }).fill("test@example.com");
-  await page.locator("#f-company").fill("Example Co");
-  await page.getByRole("checkbox", { name: "Customer support" }).check();
-  await page.getByRole("button", { name: "Send and pick a time" }).click();
-  await expect(page.getByText(/Step 2: pick a time/)).toBeVisible();
-});

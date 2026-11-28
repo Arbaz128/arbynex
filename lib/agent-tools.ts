@@ -3,9 +3,9 @@ import { tool } from "ai";
 import { z } from "zod";
 import { agents, getAgent } from "@/content/agents";
 import { plans, pricingFootnote } from "@/content/pricing";
-import { calUrl } from "@/content/site";
+import { calLink, calUrl } from "@/content/site";
 import { defaults, opsSavings, salesSavings, supportSavings } from "@/lib/savings";
-import { sendLeadEmails } from "@/lib/email";
+import { forwardToN8n, sendLeadEmails } from "@/lib/email";
 
 const pct = z.number().min(0).max(1);
 
@@ -67,7 +67,7 @@ export function siteAgentTools(conversationSummary: string) {
     book_audit: tool({
       description: "Get the link to book the free 30-minute AI audit. Use when the visitor shows interest.",
       inputSchema: z.object({}),
-      execute: async () => ({ url: calUrl(), auditPage: "/audit" }),
+      execute: async () => ({ url: calLink() ? calUrl() : "/audit", auditPage: "/audit" }),
     }),
     create_lead: tool({
       description:
@@ -81,12 +81,23 @@ export function siteAgentTools(conversationSummary: string) {
       }),
       execute: async ({ name, email, company, need, consent }) => {
         if (consent !== true) return { ok: false, reason: "The visitor has not agreed to be contacted." };
-        const sent = await sendLeadEmails({
-          subject: `Site agent lead: ${name}${company ? ` (${company})` : ""}`,
-          replyTo: email,
-          lead: { name, email, company, need, source: "site agent", summary: conversationSummary },
-        });
-        return sent ? { ok: true } : { ok: false, reason: "Email is not configured. Ask the visitor to use the audit form at /audit." };
+        const [emailed, forwarded] = await Promise.all([
+          sendLeadEmails({
+            subject: `Site agent lead: ${name}${company ? ` (${company})` : ""}`,
+            replyTo: email,
+            lead: { name, email, company, need, source: "site agent", summary: conversationSummary },
+          }),
+          forwardToN8n({
+            name,
+            email,
+            source: "website-site-agent",
+            message: [company && `Company: ${company}`, need && `Need: ${need}`, `Conversation:\n${conversationSummary}`].filter(Boolean).join("\n"),
+            extra: { company: company ?? "" },
+          }),
+        ]);
+        return emailed || forwarded
+          ? { ok: true }
+          : { ok: false, reason: "Sending failed. Ask the visitor to use the audit form at /audit or email the team." };
       },
     }),
   };

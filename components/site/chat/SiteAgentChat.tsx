@@ -5,8 +5,11 @@ import { DefaultChatTransport, type UIMessage } from "ai";
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { ArrowRight, ArrowUp, CalendarCheck, ScrollText, X } from "lucide-react";
 import { LogoMark } from "../Logo";
+import { ChatText } from "./ChatText";
 import type { LogRow } from "@/content/agent-log";
-import { calUrl } from "@/content/site";
+import { calLink, calUrl } from "@/content/site";
+
+const bookingHref = () => (calLink() ? calUrl() : "/audit");
 import { track } from "@/lib/analytics";
 import { AgentLog } from "../AgentLog";
 import { scriptedReply, suggestedPrompts } from "./demo-script";
@@ -264,12 +267,12 @@ export function SiteAgentChat({
                 <li key={b.id} className="flex flex-col items-start">
                   <div className="flex w-full items-end gap-2.5">
                     <AgentAvatar />
-                    <div className="max-w-[85%] whitespace-pre-wrap rounded-[14px] rounded-bl-[4px] border border-agent-border bg-agent-fill px-4 py-3 text-[15px] leading-relaxed text-white">
-                      {b.text}
+                    <div className="max-w-[85%] rounded-[14px] rounded-bl-[4px] border border-agent-border bg-agent-fill px-4 py-3 text-[15px] leading-relaxed text-white">
+                      <ChatText text={b.text} />
                       {b.booking && (
                         <a
-                          href={calUrl()}
-                          target={calUrl().startsWith("http") ? "_blank" : undefined}
+                          href={bookingHref()}
+                          target={bookingHref().startsWith("http") ? "_blank" : undefined}
                           rel="noopener"
                           className="mt-3 flex min-h-11 w-fit items-center gap-2 rounded-[10px] bg-signal px-4 font-semibold text-ink transition-colors hover:bg-signal-hover"
                         >

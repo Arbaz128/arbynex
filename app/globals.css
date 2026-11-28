@@ -44,7 +44,9 @@
   --font-display: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
 }
 
-/* ───────────────────────── Base ───────────────────────── */
+/* ───────────────────────── Base ─────────────────────────
+   Inside @layer base so Tailwind utilities (outline-none, cursor-*) can override. */
+@layer base {
 html {
   background: var(--color-ink);
   color-scheme: dark;
@@ -96,6 +98,7 @@ input:disabled,
 select:disabled,
 textarea:disabled {
   cursor: not-allowed;
+}
 }
 
 /* ───────────────────────── Type scale ───────────────────────── */
