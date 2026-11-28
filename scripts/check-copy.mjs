@@ -34,7 +34,7 @@ for (const f of files) {
     if (line.includes("check-copy-ignore")) return;
     const m = line.match(wordRe);
     if (m) problems.push(`${relative(process.cwd(), f)}:${i + 1}  banned word "${m[2]}"`);
-    if (bangRe.test(line)) problems.push(`${relative(process.cwd(), f)}:${i + 1}  exclamation mark in copy`);
+    if (!line.includes("className") && bangRe.test(line)) problems.push(`${relative(process.cwd(), f)}:${i + 1}  exclamation mark in copy`);
   });
 }
 

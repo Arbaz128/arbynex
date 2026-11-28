@@ -136,7 +136,7 @@ export function SiteNav() {
           <Link
             href="/audit"
             onClick={() => track("cta_audit_click", { location: "nav" })}
-            className={buttonClass("primary") + " !min-h-11 !px-4"}
+            className={buttonClass("primary") + " min-h-11! px-4!"}
           >
             <span className="hidden sm:inline">{cta.auditShort}</span>
             <span className="sm:hidden">{cta.auditMobile}</span>

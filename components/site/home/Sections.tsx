@@ -44,7 +44,11 @@ export function AgentsGrid({ headingLevel = "h2" }: { headingLevel?: "h2" | "h1"
   const h = home.agents;
   return (
     <Section id="agents" labelledBy="agents-title" aliases={["services", "ai"]}>
-      {headingLevel === "h2" && <SectionHeader id="agents-title" eyebrow={h.eyebrow} title={h.h2} lead={h.lead} />}
+      {headingLevel === "h2" ? (
+        <SectionHeader id="agents-title" eyebrow={h.eyebrow} title={h.h2} lead={h.lead} />
+      ) : (
+        <h2 id="agents-title" className="sr-only">All six agents</h2>
+      )}
       <ul className={`grid gap-4 sm:grid-cols-2 lg:grid-cols-3 ${headingLevel === "h2" ? "mt-14" : ""}`}>
         {agents.map((a) => (
           <li key={a.slug} className="reveal">
@@ -176,7 +180,7 @@ export function Reliability() {
             title="Agent log · approvals"
             caption="Example run"
             summary="Example run: an agent hands a legal question to the owner, and a refund above the limit waits for human approval before it is sent."
-            className="!bg-ink"
+            className="bg-ink!"
           />
         </div>
       </div>
