@@ -14,7 +14,7 @@ export function PricingCards({ headingLevel = "h3" }: { headingLevel?: "h2" | "h
                 <H className="text-[20px] font-semibold tracking-[-0.02em] text-ink">{p.name}</H>
                 {p.featured && (
                   <span className="rounded-full bg-ink px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.1em] text-white">
-                    Most teams
+                    Up to 3 agents
                   </span>
                 )}
               </div>

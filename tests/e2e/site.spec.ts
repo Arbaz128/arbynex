@@ -4,6 +4,8 @@ import { routes } from "./routes";
 
 for (const path of routes) {
   test(`${path} loads with one H1 and no axe violations`, async ({ page }) => {
+    // Reduced motion: scroll reveals start at opacity 0, which axe reads as low contrast.
+    await page.emulateMedia({ reducedMotion: "reduce" });
     const res = await page.goto(path);
     expect(res?.status()).toBe(200);
     await expect(page.locator("h1")).toHaveCount(1);
@@ -62,7 +64,7 @@ test("calculator updates the result", async ({ page }) => {
   await page.goto("/pricing#calculator");
   const input = page.getByLabel("Conversations per month", { exact: true });
   await input.fill("3000");
-  await expect(page.getByText("Hours saved per month")).toBeVisible();
+  await expect(page.getByText("Hours saved per month", { exact: true })).toBeVisible();
   await expect(page.locator("dd").filter({ hasText: /^125/ }).first()).toBeVisible();
 });
 
@@ -78,11 +80,11 @@ test("audit form validates, then succeeds and reveals step 2", async ({ page }) 
   await page.goto("/audit");
   await page.getByRole("button", { name: "Send and pick a time" }).click();
   await expect(page.getByText("Please enter your name.")).toBeVisible();
-  await expect(page.getByLabel("Name")).toBeFocused();
-  await page.getByLabel("Name").fill("Test Person");
-  await page.getByLabel("Work email").fill("test@example.com");
-  await page.getByLabel("Company").fill("Example Co");
-  await page.getByText("Customer support").click();
+  await expect(page.getByLabel("Name", { exact: true })).toBeFocused();
+  await page.getByLabel("Name", { exact: true }).fill("Test Person");
+  await page.getByLabel("Work email", { exact: true }).fill("test@example.com");
+  await page.locator("#f-company").fill("Example Co");
+  await page.getByRole("checkbox", { name: "Customer support" }).check();
   await page.getByRole("button", { name: "Send and pick a time" }).click();
   await expect(page.getByText(/Step 2: pick a time/)).toBeVisible();
 });

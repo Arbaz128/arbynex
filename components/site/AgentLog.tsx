@@ -107,7 +107,7 @@ export function AgentLog({
     mode === "feed" ? rows.slice(-maxRows).map((r, i, arr) => ({ ...r, key: rows.length - arr.length + i })) : visible;
 
   const live = mode === "live" || mode === "feed";
-  const header = agentsLive ? `${title} · ${agentsLive} agents live` : title;
+  const header = agentsLive ? `${title} · ${agentsLive} ${agentsLive === 1 ? "agent" : "agents"} live` : title;
 
   return (
     <div ref={rootRef} className={`rounded-[16px] border border-line bg-graphite ${className}`}>

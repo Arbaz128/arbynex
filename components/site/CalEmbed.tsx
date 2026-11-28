@@ -71,7 +71,7 @@ export function CalEmbed({ location, name, email }: { location: string; name?: s
   }, [link]);
 
   return (
-    <div className="h-[640px] overflow-hidden rounded-[16px] border border-line bg-graphite md:h-[700px]">
+    <div className={`overflow-hidden rounded-[16px] border border-line bg-graphite ${!link || failed ? "" : "h-[640px] md:h-[700px]"}`}>
       {!link || failed ? (
         <Fallback />
       ) : (

@@ -55,7 +55,7 @@ export default async function AgentPage({ params }: PageProps<"/agents/[slug]">)
       />
       <AgentPageView slug={a.slug} />
       <PageHero
-        eyebrow={a.name}
+        eyebrow={`Agent ${String(agents.indexOf(a) + 1).padStart(2, "0")} of ${String(agents.length).padStart(2, "0")}`}
         title={a.h1}
         lead={a.lead}
         location={`agent_${a.slug}`}

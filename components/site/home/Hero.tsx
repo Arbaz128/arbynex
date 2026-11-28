@@ -1,3 +1,4 @@
+import { Check } from "lucide-react";
 import { dayLog, heroInitialRows } from "@/content/agent-log";
 import { home } from "@/content/home";
 import { cta } from "@/content/site";
@@ -22,10 +23,10 @@ export function Hero() {
             <AuditButton location="hero">{cta.audit}</AuditButton>
             <TalkToAgentButton />
           </div>
-          <ul className="mt-8 flex flex-wrap gap-x-3 gap-y-2 font-mono text-[12px] font-medium uppercase tracking-[0.12em] text-slate">
-            {h.trust.map((t, i) => (
-              <li key={t} className="flex items-center gap-3">
-                {i > 0 && <span aria-hidden>·</span>}
+          <ul className="mt-8 flex flex-wrap gap-x-5 gap-y-2 font-mono text-[12px] font-medium uppercase tracking-[0.12em] text-slate">
+            {h.trust.map((t) => (
+              <li key={t} className="flex items-center gap-2">
+                <Check size={14} strokeWidth={2} aria-hidden className="text-signal" />
                 {t}
               </li>
             ))}
@@ -50,14 +51,15 @@ export function Hero() {
 export function ProofStrip() {
   return (
     <section aria-label="Track record" className="border-y border-line bg-ink">
-      <ul className="container-site scroll-thin flex snap-x snap-mandatory gap-0 overflow-x-auto py-5 md:flex-wrap md:justify-between md:overflow-visible">
+      <ul className="container-site scroll-thin flex snap-x snap-mandatory overflow-x-auto py-5 lg:grid lg:grid-cols-5 lg:overflow-visible">
         {home.proof.map((p, i) => (
           <li
             key={p}
-            className={`shrink-0 snap-start px-4 font-mono text-[12px] font-medium uppercase tracking-[0.12em] text-slate first:ps-0 md:px-0 ${
-              i > 0 ? "border-s border-line md:border-0" : ""
+            className={`flex shrink-0 snap-start items-center gap-2.5 px-5 font-mono text-[12px] font-medium uppercase leading-relaxed tracking-[0.12em] text-slate first:ps-0 lg:shrink lg:px-5 ${
+              i > 0 ? "border-s border-line" : ""
             }`}
           >
+            <span aria-hidden className="inline-block size-1.5 shrink-0 rounded-full bg-signal" />
             {p}
           </li>
         ))}

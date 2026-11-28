@@ -53,7 +53,7 @@ export default function PricingPage() {
 
       <Section surface="paper" labelledBy="compare-title" className="pt-0!">
         <h2 id="compare-title" className="text-h3 text-ink">Compare plans</h2>
-        <div className="mt-6 overflow-x-auto rounded-[16px] border border-[#E3E7EC] bg-white">
+        <div className="relative mt-6 overflow-x-auto rounded-[16px] border border-[#E3E7EC] bg-white">
           <table className="w-full min-w-[620px] border-collapse text-left">
             <caption className="sr-only">What each plan includes</caption>
             <thead>

@@ -46,8 +46,8 @@ export default function HomePage() {
         <IndustryTabs />
       </Section>
 
-      <Section surface="graphite" labelledBy="calc-title">
-        <SectionHeader id="calc-title" eyebrow={home.calculator.eyebrow} title={home.calculator.h2} surface="graphite" />
+      <Section labelledBy="calc-title">
+        <SectionHeader id="calc-title" eyebrow={home.calculator.eyebrow} title={home.calculator.h2} />
         <div className="mt-12">
           <LazyCalculator compact />
         </div>
