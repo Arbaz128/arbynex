@@ -116,9 +116,9 @@ export function Select({
         aria-activedescendant={open ? `${listId}-${active}` : undefined}
         onClick={() => setOpen((o) => !o)}
         onKeyDown={onKeyDown}
-        className={`flex h-12 w-full items-center justify-between gap-3 rounded-[10px] border bg-ink px-3.5 text-left text-[16px] transition-colors focus:outline-none focus-visible:border-signal ${
-          open ? "border-signal" : "border-line hover:border-line-strong"
-        } ${value ? "text-white" : "text-slate"}`}
+        className={`flex h-12 w-full items-center justify-between gap-3 rounded-[10px] border bg-canvas px-3.5 text-left text-[16px] transition-colors focus:outline-none focus-visible:border-accent ${
+          open ? "border-accent" : "border-line hover:border-line-strong"
+        } ${value ? "text-fg" : "text-slate"}`}
       >
         <span className="truncate">{value || placeholder}</span>
         <ChevronDown size={18} strokeWidth={1.5} aria-hidden className={`shrink-0 text-slate transition-transform duration-150 ${open ? "rotate-180" : ""}`} />
@@ -146,11 +146,11 @@ export function Select({
               onMouseDown={(e) => e.preventDefault()}
               onClick={() => choose(i)}
               className={`flex min-h-11 cursor-pointer items-center justify-between gap-3 rounded-[8px] px-3 text-[15px] transition-colors ${
-                i === active ? "bg-ink text-white" : "text-body"
-              } ${selected ? "text-signal" : ""}`}
+                i === active ? "bg-canvas text-fg" : "text-body"
+              } ${selected ? "text-accent" : ""}`}
             >
               {o}
-              {selected && <Check size={16} strokeWidth={2} aria-hidden className="shrink-0 text-signal" />}
+              {selected && <Check size={16} strokeWidth={2} aria-hidden className="shrink-0 text-accent" />}
             </li>
           );
         })}

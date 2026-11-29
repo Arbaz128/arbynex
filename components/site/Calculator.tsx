@@ -140,7 +140,7 @@ export function Calculator({ compact = false, initialTab = "support" }: { compac
             tabIndex={tab === t.id ? 0 : -1}
             onClick={() => setTab(t.id)}
             className={`min-h-11 flex-1 rounded-[10px] px-3 text-[15px] transition-colors sm:flex-none sm:px-5 ${
-              tab === t.id ? "bg-ink text-white" : "text-body hover:text-white"
+              tab === t.id ? "bg-canvas text-fg" : "text-body hover:text-fg"
             }`}
           >
             {t.label}
@@ -160,7 +160,7 @@ export function Calculator({ compact = false, initialTab = "support" }: { compac
                   <label htmlFor={id} className="text-[15px] text-body">
                     {f.label}
                   </label>
-                  <div className="flex items-center gap-1.5 rounded-[10px] border border-line bg-ink px-2.5 focus-within:border-signal">
+                  <div className="flex items-center gap-1.5 rounded-[10px] border border-line bg-canvas px-2.5 focus-within:border-accent">
                     {f.unit === "usd" && <span className="font-mono text-[13px] text-slate">$</span>}
                     <input
                       id={id}
@@ -171,7 +171,7 @@ export function Calculator({ compact = false, initialTab = "support" }: { compac
                       step={f.unit === "pct" ? 1 : f.step}
                       value={shown}
                       onChange={(e) => set(f.key, f.unit === "pct" ? Number(e.target.value) / 100 : Number(e.target.value), f)}
-                      className="h-10 w-24 bg-transparent text-right font-mono text-[14px] text-white tabular outline-none"
+                      className="h-10 w-24 bg-transparent text-right font-mono text-[14px] text-fg tabular outline-none"
                     />
                     {f.unit === "pct" && <span className="font-mono text-[13px] text-slate">%</span>}
                     {f.unit === "min" && <span className="font-mono text-[13px] text-slate">min</span>}
@@ -185,14 +185,14 @@ export function Calculator({ compact = false, initialTab = "support" }: { compac
                   step={f.step}
                   value={Math.min(v, f.max)}
                   onChange={(e) => set(f.key, Number(e.target.value), f)}
-                  className="mt-3 h-6 w-full cursor-pointer accent-[#2CE5A7]"
+                  className="mt-3 h-6 w-full cursor-pointer accent-accent"
                 />
               </div>
             );
           })}
           {!compact && (
             <details className="group rounded-[10px] border border-line px-4">
-              <summary className="flex min-h-11 cursor-pointer items-center text-[15px] text-white">How we calculate this</summary>
+              <summary className="flex min-h-11 cursor-pointer items-center text-[15px] text-fg">How we calculate this</summary>
               <p className="pb-4 font-mono text-[13px] leading-relaxed text-body">{FORMULA[tab]}</p>
               <p className="pb-4 text-[14px] text-slate">
                 Plan comparison uses the Single Agent plan: ${num(SINGLE_AGENT_SETUP)} setup + ${num(SINGLE_AGENT_MONTHLY)}/month. Model and phone usage is billed at cost and not included.
@@ -234,9 +234,9 @@ export function Calculator({ compact = false, initialTab = "support" }: { compac
 
 function ResultCard({ label, value, sub, highlight }: { label: string; value: string; sub?: string; highlight?: boolean }) {
   return (
-    <div className={`rounded-[10px] border p-4 ${highlight ? "border-agent-border bg-agent-fill" : "border-line bg-ink"}`}>
+    <div className={`rounded-[10px] border p-4 ${highlight ? "border-agent-border bg-agent-fill" : "border-line bg-canvas"}`}>
       <dt className="font-mono text-[12px] uppercase tracking-[0.12em] text-slate">{label}</dt>
-      <dd className={`mt-1.5 text-[28px] font-semibold leading-tight tracking-[-0.02em] tabular ${highlight ? "text-signal" : "text-white"}`}>
+      <dd className={`mt-1.5 text-[28px] font-semibold leading-tight tracking-[-0.02em] tabular ${highlight ? "text-accent" : "text-fg"}`}>
         {value}
         {sub && <span className="mt-0.5 block text-[13px] font-normal tracking-normal text-slate">{sub}</span>}
       </dd>

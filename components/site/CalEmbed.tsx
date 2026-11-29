@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
 import { calLink, calUrl, cta, site } from "@/content/site";
 import { track } from "@/lib/analytics";
+import { currentTheme } from "@/lib/theme";
 import { NearViewport } from "./NearViewport";
 
 type CalProps = { link: string; name?: string; email?: string; location: string };
@@ -17,7 +18,7 @@ const CalInline = dynamic(
           getCalApi({ namespace: "audit" })
             .then((api) => {
               if (cancelled) return;
-              api("ui", { theme: "dark", cssVarsPerTheme: { dark: { "cal-brand": "#2CE5A7" }, light: { "cal-brand": "#0B7A5A" } }, hideEventTypeDetails: false });
+              api("ui", { theme: currentTheme(), cssVarsPerTheme: { dark: { "cal-brand": "#2CE5A7" }, light: { "cal-brand": "#0B7A5A" } }, hideEventTypeDetails: false });
               api("on", {
                 action: "bookingSuccessful",
                 callback: () => track("cal_booking_completed", { location }),
@@ -33,7 +34,7 @@ const CalInline = dynamic(
             namespace="audit"
             calLink={link}
             style={{ width: "100%", height: "100%", overflow: "auto" }}
-            config={{ layout: "month_view", theme: "dark", ...(name ? { name } : {}), ...(email ? { email } : {}) }}
+            config={{ layout: "month_view", theme: currentTheme(), ...(name ? { name } : {}), ...(email ? { email } : {}) }}
           />
         );
       }
@@ -46,7 +47,7 @@ function Fallback() {
   return (
     <div className="flex h-full flex-col items-center justify-center gap-4 p-8 text-center">
       <p className="text-[16px] text-body">Booking calendar not available here. Email us and we&apos;ll send you times.</p>
-      <a href={calUrl()} className="font-semibold text-signal underline underline-offset-[3px]">
+      <a href={calUrl()} className="font-semibold text-accent underline underline-offset-[3px]">
         {calLink() ? "Open the booking page" : `Email ${site.contact.email}`}
       </a>
     </div>

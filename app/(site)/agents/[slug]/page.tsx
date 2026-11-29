@@ -67,12 +67,12 @@ export default async function AgentPage({ params }: PageProps<"/agents/[slug]">)
             <ViewTransition name={`agent-${a.slug}`} share="morph" default="none">
               <span className="mt-6 inline-flex items-center gap-3">
                 <span className="flex size-10 items-center justify-center rounded-[10px] border border-line bg-graphite">
-                  <AgentIcon name={a.icon} className="text-white" />
+                  <AgentIcon name={a.icon} className="text-fg" />
                 </span>
-                <span className="text-[19px] font-semibold tracking-[-0.02em] text-white">{a.name}</span>
+                <span className="text-[19px] font-semibold tracking-[-0.02em] text-fg">{a.name}</span>
               </span>
             </ViewTransition>
-            <h1 id="page-title" className="text-page mt-5 text-white">
+            <h1 id="page-title" className="text-page mt-5 text-fg">
               {a.h1}
             </h1>
           </>
@@ -93,7 +93,7 @@ export default async function AgentPage({ params }: PageProps<"/agents/[slug]">)
         <section aria-labelledby="voice-demo-title" className="border-y border-line bg-graphite py-10">
           <div className="container-site flex flex-col items-start justify-between gap-5 md:flex-row md:items-center">
             <div>
-              <h2 id="voice-demo-title" className="text-h3 text-white">Call our AI receptionist</h2>
+              <h2 id="voice-demo-title" className="text-h3 text-fg">Call our AI receptionist</h2>
               <p className="mt-2 text-body">Hear it answer, book and take a message. It will tell you it&apos;s an AI.</p>
             </div>
             <a href={`tel:${process.env.NEXT_PUBLIC_VOICE_DEMO_NUMBER}`} className="inline-flex min-h-12 items-center rounded-[10px] bg-signal px-5 font-semibold text-ink">
@@ -114,8 +114,8 @@ export default async function AgentPage({ params }: PageProps<"/agents/[slug]">)
           {a.handles.map((h) => (
             <li key={h}>
               <Card className="flex h-full gap-3 p-5 md:p-6">
-                <Check size={18} strokeWidth={1.5} aria-hidden className="mt-0.5 shrink-0 text-signal" />
-                <span className="text-[16px] leading-snug text-white">{h}</span>
+                <Check size={18} strokeWidth={1.5} aria-hidden className="mt-0.5 shrink-0 text-accent" />
+                <span className="text-[16px] leading-snug text-fg">{h}</span>
               </Card>
             </li>
           ))}
@@ -150,7 +150,7 @@ export default async function AgentPage({ params }: PageProps<"/agents/[slug]">)
             <SectionHeader id="tools-title" eyebrow="Integrations" title="Works with tools like…" surface="graphite" />
             <ul className="mt-8 flex flex-wrap gap-2">
               {a.tools.map((t) => (
-                <li key={t} className="rounded-full border border-line bg-ink px-3.5 py-2 text-[14px] text-body">
+                <li key={t} className="rounded-full border border-line bg-canvas px-3.5 py-2 text-[14px] text-body">
                   {t}
                 </li>
               ))}
@@ -159,11 +159,11 @@ export default async function AgentPage({ params }: PageProps<"/agents/[slug]">)
           </div>
           <div>
             <Eyebrow surface="graphite">Guardrails</Eyebrow>
-            <h2 className="text-h2 mt-4 text-white">Safe by default.</h2>
+            <h2 className="text-h2 mt-4 text-fg">Safe by default.</h2>
             <ul className="mt-8 grid gap-4">
               {a.guardrails.map((g) => (
                 <li key={g} className="flex gap-3 text-[16px] text-body">
-                  <ShieldCheck size={20} strokeWidth={1.5} aria-hidden className="shrink-0 text-signal" />
+                  <ShieldCheck size={20} strokeWidth={1.5} aria-hidden className="shrink-0 text-accent" />
                   {g}
                 </li>
               ))}
@@ -178,8 +178,8 @@ export default async function AgentPage({ params }: PageProps<"/agents/[slug]">)
             <SectionHeader id="fit-title" eyebrow="Good first agent if…" title="Start here when this sounds familiar." />
             <ul className="mt-8 grid gap-4">
               {a.goodFirstIf.map((g) => (
-                <li key={g} className="flex gap-3 text-[17px] text-white">
-                  <Check size={20} strokeWidth={1.5} aria-hidden className="shrink-0 text-signal" />
+                <li key={g} className="flex gap-3 text-[17px] text-fg">
+                  <Check size={20} strokeWidth={1.5} aria-hidden className="shrink-0 text-accent" />
                   {g}
                 </li>
               ))}
@@ -187,7 +187,7 @@ export default async function AgentPage({ params }: PageProps<"/agents/[slug]">)
           </div>
           <Card className="self-start p-6 md:p-8">
             <p className="text-label text-slate">Pricing</p>
-            <p className="mt-4 text-[22px] font-semibold leading-snug tracking-[-0.02em] text-white tabular">{agentPricePointer(a.pricing)}</p>
+            <p className="mt-4 text-[22px] font-semibold leading-snug tracking-[-0.02em] text-fg tabular">{agentPricePointer(a.pricing)}</p>
             <p className="mt-3 text-[15px] text-body">Model and phone usage is billed at cost to your own accounts. Monthly, cancel anytime.</p>
             <p className="mt-6">
               <TextLink href="/pricing">
@@ -210,17 +210,17 @@ export default async function AgentPage({ params }: PageProps<"/agents/[slug]">)
       </Section>
 
       <Section labelledBy="related-title">
-        <h2 id="related-title" className="text-h3 text-white">Related agents</h2>
+        <h2 id="related-title" className="text-h3 text-fg">Related agents</h2>
         <ul className="mt-6 grid gap-4 md:grid-cols-2">
           {related.map((r) => (
             <li key={r.slug}>
               <Link href={`/agents/${r.slug}`} className="group flex items-center gap-4 rounded-[16px] border border-line bg-graphite p-5 hover:border-line-strong">
-                <AgentIcon name={r.icon} className="shrink-0 text-slate group-hover:text-white" />
+                <AgentIcon name={r.icon} className="shrink-0 text-slate group-hover:text-fg" />
                 <span className="flex-1">
-                  <span className="block text-[17px] font-semibold text-white">{r.name}</span>
+                  <span className="block text-[17px] font-semibold text-fg">{r.name}</span>
                   <span className="mt-0.5 block text-[14px] text-body">{r.outcome}</span>
                 </span>
-                <ArrowRight size={18} strokeWidth={1.5} aria-hidden className="text-signal" />
+                <ArrowRight size={18} strokeWidth={1.5} aria-hidden className="text-accent" />
               </Link>
             </li>
           ))}

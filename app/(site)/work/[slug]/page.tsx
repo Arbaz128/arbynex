@@ -42,9 +42,9 @@ export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
         <div aria-hidden className="dot-grid pointer-events-none absolute inset-0" />
         <div className="container-site relative max-w-[900px]">
           <nav aria-label="Breadcrumb" className="font-mono text-[12px] uppercase tracking-[0.12em] text-slate">
-            <Link href="/work" className="hover:text-white">Work</Link> <span aria-hidden>/</span> {c.name}
+            <Link href="/work" className="hover:text-fg">Work</Link> <span aria-hidden>/</span> {c.name}
           </nav>
-          <h1 id="page-title" className="text-page mt-5 text-white">{c.name}</h1>
+          <h1 id="page-title" className="text-page mt-5 text-fg">{c.name}</h1>
           <p className="text-lead mt-6 max-w-[680px] text-body">{c.summary}</p>
           <ul className="mt-8 flex flex-wrap gap-2">
             {c.stack.map((s) => (
@@ -52,7 +52,7 @@ export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
             ))}
           </ul>
           {c.url && (
-            <a href={c.url} target="_blank" rel="noopener" className="mt-6 inline-flex min-h-11 items-center gap-1.5 text-[15px] text-signal underline underline-offset-[3px]">
+            <a href={c.url} target="_blank" rel="noopener" className="mt-6 inline-flex min-h-11 items-center gap-1.5 text-[15px] text-accent underline underline-offset-[3px]">
               {c.url.replace(/^https?:\/\//, "")} <ArrowUpRight size={16} strokeWidth={1.5} aria-hidden />
             </a>
           )}
@@ -63,16 +63,16 @@ export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
         <div className="mx-auto grid max-w-[900px] gap-14">
           <div>
             <Eyebrow>Context</Eyebrow>
-            <h2 id="context-title" className="text-h3 mt-3 text-white">The problem</h2>
+            <h2 id="context-title" className="text-h3 mt-3 text-fg">The problem</h2>
             <p className="mt-4 text-[17px] leading-relaxed text-body">{c.context}</p>
           </div>
           <div>
             <Eyebrow>What we built</Eyebrow>
-            <h2 className="text-h3 mt-3 text-white">The system</h2>
+            <h2 className="text-h3 mt-3 text-fg">The system</h2>
             <ul className="mt-5 grid gap-3">
               {c.built.map((b) => (
                 <li key={b} className="flex gap-3 text-[17px] leading-relaxed text-body">
-                  <Check size={18} strokeWidth={1.5} aria-hidden className="mt-1 shrink-0 text-signal" />
+                  <Check size={18} strokeWidth={1.5} aria-hidden className="mt-1 shrink-0 text-accent" />
                   {b}
                 </li>
               ))}
@@ -80,17 +80,17 @@ export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
           </div>
           <div>
             <Eyebrow>How it works</Eyebrow>
-            <h2 className="text-h3 mt-3 text-white">The flow</h2>
+            <h2 className="text-h3 mt-3 text-fg">The flow</h2>
             <div className="mt-6">
               <FlowDiagram nodes={c.diagram} label={`${c.name} system flow: ${c.diagram.map((n) => n.label).join(" to ")}`} />
             </div>
           </div>
           <div>
             <Eyebrow>Outcome</Eyebrow>
-            <h2 className="text-h3 mt-3 text-white">What it does</h2>
+            <h2 className="text-h3 mt-3 text-fg">What it does</h2>
             <ul className="mt-5 grid gap-3">
               {c.outcome.map((o) => (
-                <li key={o} className="rounded-[12px] border border-agent-border bg-agent-fill px-4 py-3 text-[17px] text-white">{o}</li>
+                <li key={o} className="rounded-[12px] border border-agent-border bg-agent-fill px-4 py-3 text-[17px] text-fg">{o}</li>
               ))}
             </ul>
             <p className="mt-4 text-[14px] text-slate">Real facts only. More detail is available on a call.</p>
@@ -99,12 +99,12 @@ export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
       </Section>
 
       <Section surface="graphite" labelledBy="more-title">
-        <h2 id="more-title" className="text-h3 text-white">More work</h2>
+        <h2 id="more-title" className="text-h3 text-fg">More work</h2>
         <ul className="mt-6 grid gap-4 md:grid-cols-3">
           {others.map((o) => (
             <li key={o.slug}>
-              <Link href={`/work/${o.slug}`} className="block h-full rounded-[16px] border border-line bg-ink p-5 hover:border-line-strong">
-                <span className="block text-[17px] font-semibold text-white">{o.name}</span>
+              <Link href={`/work/${o.slug}`} className="block h-full rounded-[16px] border border-line bg-canvas p-5 hover:border-line-strong">
+                <span className="block text-[17px] font-semibold text-fg">{o.name}</span>
                 <span className="mt-1 block text-[14px] text-body">{o.summary}</span>
               </Link>
             </li>

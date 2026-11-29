@@ -60,14 +60,14 @@ export default function HomeServicesPage() {
             <ul className="mt-8 grid gap-4">
               {h.rules.map((r) => (
                 <li key={r} className="flex gap-3 text-[16px] text-body">
-                  <ShieldCheck size={20} strokeWidth={1.5} aria-hidden className="shrink-0 text-signal" />
+                  <ShieldCheck size={20} strokeWidth={1.5} aria-hidden className="shrink-0 text-accent" />
                   {r}
                 </li>
               ))}
             </ul>
           </div>
           <p className="flex gap-3 self-end text-[16px] leading-relaxed text-body">
-            <Check size={20} strokeWidth={1.5} aria-hidden className="mt-0.5 shrink-0 text-signal" />
+            <Check size={20} strokeWidth={1.5} aria-hidden className="mt-0.5 shrink-0 text-accent" />
             {h.works}
           </p>
         </div>

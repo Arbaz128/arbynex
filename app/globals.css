@@ -20,6 +20,16 @@
   --color-paper: #f4f6f8;
   --color-slate-deep: #4a5365;
 
+  /* Theme-aware roles (dark values here; light values below).
+     canvas = page background, fg = primary text, accent = Signal used as
+     text or border, warn = Amber used as text. Brand constants above
+     (ink, white, signal, amber, paper) never change with the theme. */
+  --color-canvas: #0b0f19;
+  --color-fg: #ffffff;
+  --color-accent: #2ce5a7;
+  --color-warn: #ffb020;
+  --color-ink-raised: #161c2a;
+
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 
@@ -44,17 +54,73 @@
   --font-display: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
 }
 
+/* ───────────────────────── Light theme ─────────────────────────
+   Set by the inline script in app/layout.tsx (data-theme on <html>).
+   Without JavaScript the OS preference applies through the media query.
+   Contrast (WCAG 2.2 AA, on white): fg 18.9:1, body 10.4:1, slate 6.0:1,
+   accent 5.4:1, warn 6.0:1. Signal never appears as text on light. */
+:root[data-theme="light"] {
+  --color-canvas: #ffffff;
+  --color-fg: #0b0f19;
+  --color-accent: #0b7a5a;
+  --color-warn: #8a5a00;
+  --color-graphite: #f4f6f8;
+  --color-line: #e3e7ec;
+  --color-line-strong: #c9d0da;
+  --color-slate: #5b6474;
+  --color-body: #3a4252;
+  --color-agent-fill: #e6f7f0;
+  --color-agent-border: #8fd3ba;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    --color-canvas: #ffffff;
+    --color-fg: #0b0f19;
+    --color-accent: #0b7a5a;
+    --color-warn: #8a5a00;
+    --color-graphite: #f4f6f8;
+    --color-line: #e3e7ec;
+    --color-line-strong: #c9d0da;
+    --color-slate: #5b6474;
+    --color-body: #3a4252;
+    --color-agent-fill: #e6f7f0;
+    --color-agent-border: #8fd3ba;
+    color-scheme: light;
+  }
+}
+
+/* Theme toggle: both icons render on the server, CSS shows the right one. */
+:root:not([data-theme="light"]) .theme-icon-light,
+:root[data-theme="light"] .theme-icon-dark {
+  display: none;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) .theme-icon-dark { display: none; }
+  :root:not([data-theme]) .theme-icon-light { display: inline; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .theme-icon-dark,
+  .theme-icon-light {
+    animation: theme-icon-in 240ms var(--ease-brand);
+  }
+}
+@keyframes theme-icon-in {
+  from { opacity: 0; transform: rotate(-60deg) scale(0.7); }
+  to { opacity: 1; transform: none; }
+}
+
 /* ───────────────────────── Base ─────────────────────────
    Inside @layer base so Tailwind utilities (outline-none, cursor-*) can override. */
 @layer base {
 html {
-  background: var(--color-ink);
+  background: var(--color-canvas);
   color-scheme: dark;
   -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: var(--color-ink);
+  background: var(--color-canvas);
   color: var(--color-body);
   font-family: var(--font-sans);
   font-size: clamp(16px, 0.95rem + 0.25vw, 18px);
@@ -69,7 +135,7 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-signal);
+  outline: 2px solid var(--color-accent);
   outline-offset: 2px;
   border-radius: 4px;
 }
@@ -175,7 +241,7 @@ textarea:disabled {
 
 /* Hero dot grid: 1px dots at 4% white, faded toward the edges. */
 .dot-grid {
-  background-image: radial-gradient(rgb(255 255 255 / 0.04) 1px, transparent 1px);
+  background-image: radial-gradient(color-mix(in srgb, var(--color-fg) 5%, transparent) 1px, transparent 1px);
   background-size: 24px 24px;
   mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 100%);
 }

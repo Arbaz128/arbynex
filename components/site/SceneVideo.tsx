@@ -5,7 +5,7 @@ import { Pause, Play, Volume2, VolumeX } from "lucide-react";
 import { sceneControls, type Scene } from "@/content/scenes";
 
 const controlClass =
-  "flex size-10 cursor-pointer items-center justify-center rounded-full border border-line-strong bg-ink/80 text-white transition-colors duration-150 hover:border-signal";
+  "flex size-10 cursor-pointer items-center justify-center rounded-full border border-line-strong bg-canvas/80 text-fg transition-colors duration-150 hover:border-accent";
 
 /**
  * Short looping scene with sound on by default. If the browser blocks

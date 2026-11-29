@@ -79,3 +79,11 @@ export const footerCompany: NavLink[] = [
   { label: "About", href: "/about" },
   { label: "Free AI audit", href: "/audit" },
 ];
+
+export const themeCopy = {
+  toLight: "Switch to light theme",
+  toDark: "Switch to dark theme",
+  generic: "Change theme",
+  group: "Theme",
+  options: { light: "Light", dark: "Dark", system: "System" },
+} as const;

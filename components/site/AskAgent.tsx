@@ -48,12 +48,12 @@ export function AskAgent() {
         type="button"
         onClick={() => show("pill")}
         aria-haspopup="dialog"
-        className={`fixed bottom-[84px] end-4 z-30 flex min-h-11 items-center gap-2 rounded-full border border-line bg-graphite py-2 ps-2 pe-4 text-[14px] font-medium text-white transition-[border-color,transform] duration-150 hover:-translate-y-px hover:border-line-strong md:bottom-6 md:end-6 ${
+        className={`fixed bottom-[84px] end-4 z-30 flex min-h-11 items-center gap-2 rounded-full border border-line bg-graphite py-2 ps-2 pe-4 text-[14px] font-medium text-fg transition-[border-color,transform] duration-150 hover:-translate-y-px hover:border-line-strong md:bottom-6 md:end-6 ${
           ["/audit", "/try", "/home-services"].includes(pathname) ? "hidden md:flex" : ""
         } ${open ? "invisible" : ""}`}
       >
         <span className="flex size-7 items-center justify-center rounded-full border border-agent-border bg-agent-fill">
-          <MessageSquare size={14} strokeWidth={1.75} aria-hidden className="text-signal" />
+          <MessageSquare size={14} strokeWidth={1.75} aria-hidden className="text-accent" />
         </span>
         {cta.ask}
       </button>
@@ -68,7 +68,7 @@ export function AskAgent() {
         onClick={(e) => {
           if (e.target === dialogRef.current) close();
         }}
-        className="agent-sheet fixed inset-y-0 end-0 start-auto m-0 h-dvh max-h-none w-full max-w-none border-0 bg-ink p-0 text-body backdrop:bg-ink/75 sm:w-[440px] sm:border-s sm:border-line"
+        className="agent-sheet fixed inset-y-0 end-0 start-auto m-0 h-dvh max-h-none w-full max-w-none border-0 bg-canvas p-0 text-body backdrop:bg-ink/75 sm:w-[440px] sm:border-s sm:border-line"
       >
         <div className="h-full">{mounted && <SheetChat layout="sheet" source={source} onClose={close} />}</div>
       </dialog>

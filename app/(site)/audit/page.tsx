@@ -26,7 +26,7 @@ export default async function AuditPage({ searchParams }: PageProps<"/audit">) {
         <div className="container-site relative grid gap-12 lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-5">
             <Eyebrow dot="signal">{saas ? audit.saasEyebrow : audit.eyebrow}</Eyebrow>
-            <h1 id="page-title" className="text-page mt-5 text-white">
+            <h1 id="page-title" className="text-page mt-5 text-fg">
               {saas ? audit.saasH1 : audit.h1}
             </h1>
             <p className="text-lead mt-6 text-body">{saas ? audit.saasLead : audit.lead}</p>
@@ -34,8 +34,8 @@ export default async function AuditPage({ searchParams }: PageProps<"/audit">) {
             <h2 className="text-label mt-10 text-slate">What you get</h2>
             <ul className="mt-4 grid gap-3">
               {audit.youGet.map((g) => (
-                <li key={g} className="flex gap-3 text-[16px] text-white">
-                  <Check size={18} strokeWidth={1.5} aria-hidden className="mt-0.5 shrink-0 text-signal" />
+                <li key={g} className="flex gap-3 text-[16px] text-fg">
+                  <Check size={18} strokeWidth={1.5} aria-hidden className="mt-0.5 shrink-0 text-accent" />
                   {g}
                 </li>
               ))}
@@ -45,9 +45,9 @@ export default async function AuditPage({ searchParams }: PageProps<"/audit">) {
             <ol className="mt-4 grid gap-4">
               {audit.next.map((s) => (
                 <li key={s.n} className="flex gap-4">
-                  <span className="flex size-9 shrink-0 items-center justify-center rounded-full border border-agent-border bg-agent-fill font-mono text-[12px] text-signal tabular">{s.n}</span>
+                  <span className="flex size-9 shrink-0 items-center justify-center rounded-full border border-agent-border bg-agent-fill font-mono text-[12px] text-accent tabular">{s.n}</span>
                   <span>
-                    <span className="block text-[16px] font-semibold text-white">{s.title}</span>
+                    <span className="block text-[16px] font-semibold text-fg">{s.title}</span>
                     <span className="block text-[15px] text-body">{s.text}</span>
                   </span>
                 </li>

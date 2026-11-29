@@ -22,13 +22,13 @@ export function WhyNow() {
         {s.map((stat) => (
           <li key={stat.sourceUrl} className="reveal">
             <Card className="flex h-full flex-col p-6 md:p-8">
-              <p className="text-[56px] font-semibold leading-none tracking-[-0.035em] text-signal md:text-[64px]">
+              <p className="text-[56px] font-semibold leading-none tracking-[-0.035em] text-accent md:text-[64px]">
                 <CountUp value={stat.value} suffix={stat.suffix} />
               </p>
-              <p className="mt-5 text-[17px] leading-snug text-white">{stat.label}</p>
+              <p className="mt-5 text-[17px] leading-snug text-fg">{stat.label}</p>
               <p className="mt-auto pt-6 font-mono text-[12px] leading-relaxed text-slate">
                 Source:{" "}
-                <a href={stat.sourceUrl} target="_blank" rel="noopener" className="underline underline-offset-[3px] hover:text-white">
+                <a href={stat.sourceUrl} target="_blank" rel="noopener" className="underline underline-offset-[3px] hover:text-fg">
                   {stat.sourceName} ({stat.year})
                 </a>
               </p>
@@ -58,27 +58,27 @@ export function AgentsGrid({ headingLevel = "h2" }: { headingLevel?: "h2" | "h1"
             >
               <ViewTransition name={`agent-${a.slug}`} share="morph" default="none">
                 <span className="flex items-center gap-3">
-                  <span className="flex size-10 items-center justify-center rounded-[10px] border border-line bg-ink">
-                    <AgentIcon name={a.icon} className="text-slate transition-colors group-hover:text-white" />
+                  <span className="flex size-10 items-center justify-center rounded-[10px] border border-line bg-canvas">
+                    <AgentIcon name={a.icon} className="text-slate transition-colors group-hover:text-fg" />
                   </span>
-                  <h3 className="text-[19px] font-semibold tracking-[-0.02em] text-white">{a.name}</h3>
+                  <h3 className="text-[19px] font-semibold tracking-[-0.02em] text-fg">{a.name}</h3>
                 </span>
               </ViewTransition>
-              <p className="mt-4 text-[16px] leading-snug text-white">{a.outcome}</p>
+              <p className="mt-4 text-[16px] leading-snug text-fg">{a.outcome}</p>
               <ul className="mt-4 grid gap-2">
                 {a.bullets.map((b) => (
                   <li key={b} className="flex gap-2.5 text-[15px] leading-snug text-body">
-                    <Check size={16} strokeWidth={1.5} aria-hidden className="mt-0.5 shrink-0 text-signal" />
+                    <Check size={16} strokeWidth={1.5} aria-hidden className="mt-0.5 shrink-0 text-accent" />
                     {b}
                   </li>
                 ))}
               </ul>
               <div className="mt-auto pt-6">
-                <p className="flex items-center gap-2 rounded-[10px] border border-line bg-ink px-3 py-2 font-mono text-[12px] text-slate">
+                <p className="flex items-center gap-2 rounded-[10px] border border-line bg-canvas px-3 py-2 font-mono text-[12px] text-slate">
                   <span className="inline-block size-1.5 shrink-0 rounded-full bg-signal" aria-hidden />
                   <span className="type-line min-w-0 max-w-full truncate tabular">{a.sampleLog}</span>
                 </p>
-                <span className="mt-4 flex items-center gap-1.5 text-[15px] font-medium text-signal">
+                <span className="mt-4 flex items-center gap-1.5 text-[15px] font-medium text-accent">
                   {h.cardLink}
                   <ArrowRight size={16} strokeWidth={1.5} aria-hidden className="transition-transform group-hover:translate-x-0.5" />
                 </span>
@@ -110,11 +110,11 @@ export function HowItWorks() {
         <ol className="relative grid gap-10 lg:grid-cols-5 lg:gap-6">
           {h.steps.map((s) => (
             <li key={s.n} className="flex gap-5 lg:flex-col lg:gap-6">
-              <span className="relative z-10 flex size-10 shrink-0 items-center justify-center rounded-full border border-agent-border bg-agent-fill font-mono text-[13px] font-medium text-signal tabular">
+              <span className="relative z-10 flex size-10 shrink-0 items-center justify-center rounded-full border border-agent-border bg-agent-fill font-mono text-[13px] font-medium text-accent tabular">
                 {s.n}
               </span>
               <div>
-                <h3 className="text-[19px] font-semibold tracking-[-0.02em] text-white">{s.title}</h3>
+                <h3 className="text-[19px] font-semibold tracking-[-0.02em] text-fg">{s.title}</h3>
                 <p className="mt-2 text-[15px] leading-relaxed text-body">{s.text}</p>
               </div>
             </li>
@@ -124,8 +124,8 @@ export function HowItWorks() {
       <div className="mt-16 grid gap-8 border-t border-line pt-10 lg:grid-cols-12 lg:gap-10">
         <ul className="grid gap-3 lg:col-span-5">
           {h.promises.map((p) => (
-            <li key={p} className="flex items-center gap-3 text-[16px] text-white">
-              <Check size={18} strokeWidth={1.5} aria-hidden className="shrink-0 text-signal" />
+            <li key={p} className="flex items-center gap-3 text-[16px] text-fg">
+              <Check size={18} strokeWidth={1.5} aria-hidden className="shrink-0 text-accent" />
               {p}
             </li>
           ))}
@@ -152,10 +152,10 @@ export function Reliability() {
             {h.items.map((i) => (
               <li key={i.strong} className="flex gap-3">
                 <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full border border-agent-border bg-agent-fill">
-                  <Check size={14} strokeWidth={2} className="text-signal" aria-hidden />
+                  <Check size={14} strokeWidth={2} className="text-accent" aria-hidden />
                 </span>
                 <p className="text-[16px] leading-snug text-body">
-                  <strong className="font-semibold text-white">{i.strong}</strong> {i.rest}
+                  <strong className="font-semibold text-fg">{i.strong}</strong> {i.rest}
                 </p>
               </li>
             ))}
@@ -168,7 +168,7 @@ export function Reliability() {
             title="Agent log · approvals"
             caption="Example run"
             summary="Example run: an agent hands a legal question to the owner, and a refund above the limit waits for human approval before it is sent."
-            className="bg-ink!"
+            className="bg-canvas!"
           />
         </div>
       </div>

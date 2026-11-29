@@ -191,7 +191,7 @@ export function SiteAgentChat({
     <div className={sheet ? "flex h-full min-h-0 flex-col" : "grid gap-4 lg:grid-cols-12"}>
       <div
         className={`flex min-h-0 flex-col overflow-hidden ${
-          sheet ? "flex-1 bg-ink" : "h-[580px] rounded-[16px] border border-line bg-graphite lg:col-span-7"
+          sheet ? "flex-1 bg-canvas" : "h-[580px] rounded-[16px] border border-line bg-graphite lg:col-span-7"
         }`}
       >
         {/* Header: identity, status, actions */}
@@ -200,9 +200,9 @@ export function SiteAgentChat({
             <LogoMark size={22} title={null} />
           </span>
           <div className="min-w-0 flex-1">
-            <p className="truncate text-[15px] font-semibold text-white">ARBYNEX agent</p>
+            <p className="truncate text-[15px] font-semibold text-fg">ARBYNEX agent</p>
             {demoMode ? (
-              <p className="flex items-center gap-1.5 truncate text-[12px] text-amber">
+              <p className="flex items-center gap-1.5 truncate text-[12px] text-warn">
                 <span className="inline-block size-1.5 shrink-0 rounded-full bg-amber" aria-hidden />
                 Demo mode: scripted example
               </p>
@@ -220,7 +220,7 @@ export function SiteAgentChat({
             aria-label={showLog ? "Hide agent log" : "Show agent log"}
             title={showLog ? "Hide agent log" : "Show agent log"}
             className={`flex size-10 shrink-0 items-center justify-center rounded-[10px] border transition-colors ${
-              showLog ? "border-agent-border bg-agent-fill text-signal" : "border-line text-slate hover:border-line-strong hover:text-white"
+              showLog ? "border-agent-border bg-agent-fill text-accent" : "border-line text-slate hover:border-line-strong hover:text-fg"
             } ${sheet ? "" : "lg:hidden"}`}
           >
             <ScrollText size={18} strokeWidth={1.5} aria-hidden />
@@ -230,7 +230,7 @@ export function SiteAgentChat({
               type="button"
               onClick={onClose}
               aria-label="Close agent"
-              className="flex size-10 shrink-0 items-center justify-center rounded-[10px] border border-line text-white transition-colors hover:border-line-strong"
+              className="flex size-10 shrink-0 items-center justify-center rounded-[10px] border border-line text-fg transition-colors hover:border-line-strong"
             >
               <X size={18} strokeWidth={1.5} aria-hidden />
             </button>
@@ -246,7 +246,7 @@ export function SiteAgentChat({
             {bubbles.length === 0 && (
               <li className="flex items-end gap-2.5">
                 <AgentAvatar />
-                <div className="max-w-[85%] rounded-[14px] rounded-bl-[4px] border border-agent-border bg-agent-fill px-4 py-3 text-[15px] leading-relaxed text-white">
+                <div className="max-w-[85%] rounded-[14px] rounded-bl-[4px] border border-agent-border bg-agent-fill px-4 py-3 text-[15px] leading-relaxed text-fg">
                   Hi. I can explain what an agent could do for your business, estimate savings, or book your free audit. What does your team spend the most time on?
                 </div>
               </li>
@@ -255,8 +255,8 @@ export function SiteAgentChat({
               b.role === "user" ? (
                 <li key={b.id} className="flex flex-col items-end">
                   <div
-                    className={`max-w-[85%] whitespace-pre-wrap rounded-[14px] rounded-br-[4px] border border-line px-4 py-3 text-[15px] leading-relaxed text-white ${
-                      sheet ? "bg-graphite" : "bg-ink"
+                    className={`max-w-[85%] whitespace-pre-wrap rounded-[14px] rounded-br-[4px] border border-line px-4 py-3 text-[15px] leading-relaxed text-fg ${
+                      sheet ? "bg-graphite" : "bg-canvas"
                     }`}
                   >
                     {b.text}
@@ -267,7 +267,7 @@ export function SiteAgentChat({
                 <li key={b.id} className="flex flex-col items-start">
                   <div className="flex w-full items-end gap-2.5">
                     <AgentAvatar />
-                    <div className="max-w-[85%] rounded-[14px] rounded-bl-[4px] border border-agent-border bg-agent-fill px-4 py-3 text-[15px] leading-relaxed text-white">
+                    <div className="max-w-[85%] rounded-[14px] rounded-bl-[4px] border border-agent-border bg-agent-fill px-4 py-3 text-[15px] leading-relaxed text-fg">
                       <ChatText text={b.text} />
                       {b.booking && (
                         <a
@@ -307,12 +307,12 @@ export function SiteAgentChat({
                     <button
                       type="button"
                       onClick={() => send(p)}
-                      className={`group flex min-h-11 items-center gap-2 border border-line text-left text-[14px] text-body transition-colors hover:border-agent-border hover:bg-agent-fill hover:text-white ${
+                      className={`group flex min-h-11 items-center gap-2 border border-line text-left text-[14px] text-body transition-colors hover:border-agent-border hover:bg-agent-fill hover:text-fg ${
                         sheet ? "w-full justify-between rounded-[10px] px-3.5 py-2.5" : "rounded-full px-3.5"
                       }`}
                     >
                       {p}
-                      {sheet && <ArrowRight size={16} strokeWidth={1.5} aria-hidden className="shrink-0 text-slate group-hover:text-signal" />}
+                      {sheet && <ArrowRight size={16} strokeWidth={1.5} aria-hidden className="shrink-0 text-slate group-hover:text-accent" />}
                     </button>
                   </li>
                 ))}
@@ -323,7 +323,7 @@ export function SiteAgentChat({
 
         {/* Composer */}
         <form onSubmit={onSubmit} className="border-t border-line p-3">
-          <div className="flex items-center gap-2 rounded-[12px] border border-line bg-ink p-1.5 ps-3.5 transition-colors focus-within:border-signal">
+          <div className="flex items-center gap-2 rounded-[12px] border border-line bg-canvas p-1.5 ps-3.5 transition-colors focus-within:border-accent">
             <label htmlFor={`agent-input-${layout}`} className="sr-only">
               Message the ARBYNEX site agent
             </label>
@@ -336,7 +336,7 @@ export function SiteAgentChat({
               autoComplete="off"
               disabled={atLimit}
               placeholder={atLimit ? "Chat limit reached. Book your audit." : "Ask about pricing, agents or your audit"}
-              className="h-10 min-w-0 flex-1 bg-transparent text-[15px] text-white placeholder:text-slate focus:outline-none"
+              className="h-10 min-w-0 flex-1 bg-transparent text-[15px] text-fg placeholder:text-slate focus:outline-none"
             />
             <button
               type="submit"

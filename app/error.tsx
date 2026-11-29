@@ -17,7 +17,7 @@ export default function Error({ error, reset }: { error: Error & { digest?: stri
         <span aria-hidden className="inline-block size-2 rounded-full bg-amber" />
         Error{error.digest ? ` · ${error.digest}` : ""}
       </p>
-      <h1 className="text-h2 mt-4 text-white">Something went wrong.</h1>
+      <h1 className="text-h2 mt-4 text-fg">Something went wrong.</h1>
       <p className="mt-4 max-w-[440px] text-body">
         This page hit an unexpected error. Try again, and if it keeps happening, email arbaz@arbynex.com.
       </p>

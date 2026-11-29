@@ -8,6 +8,7 @@ import { agents } from "@/content/agents";
 import { cta, nav } from "@/content/site";
 import { AgentIcon } from "./AgentIcon";
 import { Logo } from "./Logo";
+import { ThemeToggle } from "./ThemeControls";
 import { buttonClass } from "./ui";
 import { track } from "@/lib/analytics";
 
@@ -65,7 +66,7 @@ export function SiteNav() {
   return (
     <header
       className={`sticky top-0 z-40 transition-colors duration-150 ${
-        scrolled ? "border-b border-line bg-ink" : "border-b border-transparent bg-ink/0"
+        scrolled ? "border-b border-line bg-canvas" : "border-b border-transparent bg-canvas/0"
       }`}
     >
       <a
@@ -87,7 +88,7 @@ export function SiteNav() {
                 aria-expanded={agentsOpen}
                 aria-controls="nav-agents"
                 onClick={() => setAgentsOpen((o) => !o)}
-                className="flex min-h-11 items-center gap-1.5 rounded-[10px] px-3 text-[15px] text-body hover:text-white"
+                className="flex min-h-11 items-center gap-1.5 rounded-[10px] px-3 text-[15px] text-body hover:text-fg"
               >
                 Agents
                 <ChevronDown size={16} strokeWidth={1.5} aria-hidden className={`transition-transform ${agentsOpen ? "rotate-180" : ""}`} />
@@ -102,18 +103,18 @@ export function SiteNav() {
                     <li key={a.slug}>
                       <Link
                         href={`/agents/${a.slug}`}
-                        className="group flex gap-3 rounded-[10px] p-3 hover:bg-ink"
+                        className="group flex gap-3 rounded-[10px] p-3 hover:bg-canvas"
                       >
-                        <AgentIcon name={a.icon} className="mt-0.5 shrink-0 text-slate group-hover:text-white" />
+                        <AgentIcon name={a.icon} className="mt-0.5 shrink-0 text-slate group-hover:text-fg" />
                         <span>
-                          <span className="block text-[15px] font-medium text-white">{a.name}</span>
+                          <span className="block text-[15px] font-medium text-fg">{a.name}</span>
                           <span className="mt-0.5 block text-[13px] leading-snug text-slate">{a.outcome}</span>
                         </span>
                       </Link>
                     </li>
                   ))}
                 </ul>
-                <Link href="/agents" className="mt-1 block rounded-[10px] px-3 py-2.5 font-mono text-[12px] uppercase tracking-[0.12em] text-slate hover:text-white">
+                <Link href="/agents" className="mt-1 block rounded-[10px] px-3 py-2.5 font-mono text-[12px] uppercase tracking-[0.12em] text-slate hover:text-fg">
                   All agents →
                 </Link>
               </div>
@@ -124,7 +125,7 @@ export function SiteNav() {
               <Link
                 href={l.href}
                 aria-current={pathname === l.href ? "page" : undefined}
-                className="flex min-h-11 items-center rounded-[10px] px-3 text-[15px] text-body hover:text-white aria-[current=page]:text-white"
+                className="flex min-h-11 items-center rounded-[10px] px-3 text-[15px] text-body hover:text-fg aria-[current=page]:text-fg"
               >
                 {l.label}
               </Link>
@@ -133,6 +134,7 @@ export function SiteNav() {
         </ul>
 
         <div className="flex items-center gap-2">
+          <ThemeToggle />
           <Link
             href="/audit"
             onClick={() => track("cta_audit_click", { location: "nav" })}
@@ -147,7 +149,7 @@ export function SiteNav() {
             onClick={openSheet}
             aria-label="Open menu"
             aria-haspopup="dialog"
-            className="flex size-11 items-center justify-center rounded-[10px] border border-line text-white lg:hidden"
+            className="flex size-11 items-center justify-center rounded-[10px] border border-line text-fg lg:hidden"
           >
             <Menu size={20} strokeWidth={1.5} aria-hidden />
           </button>
@@ -158,7 +160,7 @@ export function SiteNav() {
         ref={dialogRef}
         aria-label="Menu"
         onClose={() => menuBtnRef.current?.focus()}
-        className="m-0 h-dvh max-h-none w-full max-w-none bg-ink p-0 text-body backdrop:bg-ink/80 lg:hidden"
+        className="m-0 h-dvh max-h-none w-full max-w-none bg-canvas p-0 text-body backdrop:bg-ink/80 lg:hidden"
       >
         <div className="container-site flex h-16 items-center justify-between">
           <Logo height={22} />
@@ -166,7 +168,7 @@ export function SiteNav() {
             type="button"
             onClick={closeSheet}
             aria-label="Close menu"
-            className="flex size-11 items-center justify-center rounded-[10px] border border-line text-white"
+            className="flex size-11 items-center justify-center rounded-[10px] border border-line text-fg"
           >
             <X size={20} strokeWidth={1.5} aria-hidden />
           </button>
@@ -176,7 +178,7 @@ export function SiteNav() {
           <ul className="mt-3 grid gap-1">
             {agents.map((a) => (
               <li key={a.slug}>
-                <Link href={`/agents/${a.slug}`} onClick={closeSheet} className="flex min-h-11 items-center gap-3 rounded-[10px] py-2 text-[17px] text-white">
+                <Link href={`/agents/${a.slug}`} onClick={closeSheet} className="flex min-h-11 items-center gap-3 rounded-[10px] py-2 text-[17px] text-fg">
                   <AgentIcon name={a.icon} className="text-slate" />
                   {a.name}
                 </Link>
@@ -186,7 +188,7 @@ export function SiteNav() {
           <ul className="mt-6 grid gap-1 border-t border-line pt-6">
             {[{ label: "All agents", href: "/agents" }, ...nav, { label: "SaaS & MVPs", href: "/saas" }].map((l) => (
               <li key={l.href}>
-                <Link href={l.href} onClick={closeSheet} className="flex min-h-11 items-center text-[17px] text-white">
+                <Link href={l.href} onClick={closeSheet} className="flex min-h-11 items-center text-[17px] text-fg">
                   {l.label}
                 </Link>
               </li>

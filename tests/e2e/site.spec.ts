@@ -2,10 +2,12 @@ import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { routes } from "./routes";
 
+for (const scheme of ["dark", "light"] as const)
 for (const path of routes) {
-  test(`${path} loads with one H1 and no axe violations`, async ({ page }) => {
+  test(`${path} (${scheme}) loads with one H1 and no axe violations`, async ({ page }) => {
     // Reduced motion: scroll reveals start at opacity 0, which axe reads as low contrast.
-    await page.emulateMedia({ reducedMotion: "reduce" });
+    // The colour scheme drives the default "system" theme.
+    await page.emulateMedia({ reducedMotion: "reduce", colorScheme: scheme });
     const res = await page.goto(path);
     expect(res?.status()).toBe(200);
     await expect(page.locator("h1")).toHaveCount(1);

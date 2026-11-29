@@ -15,7 +15,7 @@ export function Hero() {
       <div className="container-site relative grid items-center gap-12 xl:grid-cols-12 xl:gap-12">
         <div className="xl:col-span-7">
           <Eyebrow dot="signal" as="p">{h.eyebrow}</Eyebrow>
-          <h1 id="hero-title" className="text-display mt-5 max-w-[12ch] text-white">
+          <h1 id="hero-title" className="text-display mt-5 max-w-[12ch] text-fg">
             {h.h1}
           </h1>
           <p className="text-lead mt-6 max-w-[600px] text-body">{h.lead}</p>
@@ -26,7 +26,7 @@ export function Hero() {
           <ul className="mt-8 flex flex-wrap gap-x-5 gap-y-2 font-mono text-[12px] font-medium uppercase tracking-[0.12em] text-slate">
             {h.trust.map((t) => (
               <li key={t} className="flex items-center gap-2">
-                <Check size={14} strokeWidth={2} aria-hidden className="text-signal" />
+                <Check size={14} strokeWidth={2} aria-hidden className="text-accent" />
                 {t}
               </li>
             ))}
@@ -50,7 +50,7 @@ export function Hero() {
 
 export function ProofStrip() {
   return (
-    <section aria-label="Track record" className="border-y border-line bg-ink">
+    <section aria-label="Track record" className="border-y border-line bg-canvas">
       <ul className="container-site scroll-thin flex snap-x snap-mandatory overflow-x-auto md:grid md:grid-cols-3 md:overflow-visible">
         {home.proof.map((p, i) => (
           <li

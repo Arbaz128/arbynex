@@ -21,7 +21,7 @@ export default function TryPage() {
         <div className="container-site relative">
           <div className="max-w-[820px]">
             <Eyebrow dot="signal">{t.eyebrow}</Eyebrow>
-            <h1 id="page-title" className="text-page mt-5 text-white">
+            <h1 id="page-title" className="text-page mt-5 text-fg">
               {t.h1}
             </h1>
             <p className="text-lead mt-6 max-w-[620px] text-body">{t.lead}</p>

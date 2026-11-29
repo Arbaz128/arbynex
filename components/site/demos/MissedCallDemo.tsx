@@ -94,9 +94,9 @@ export function MissedCallDemo() {
       <div className="lg:col-span-6">
         {/* Phone */}
         <div className="mx-auto w-full max-w-[380px] rounded-[36px] border border-line-strong bg-graphite p-3">
-          <div className="flex h-[560px] flex-col overflow-hidden rounded-[28px] border border-line bg-ink">
+          <div className="flex h-[560px] flex-col overflow-hidden rounded-[28px] border border-line bg-canvas">
             <div className="border-b border-line px-5 py-3 text-center">
-              <span className="text-[14px] font-semibold text-white">{exampleBusiness.short}</span>
+              <span className="text-[14px] font-semibold text-fg">{exampleBusiness.short}</span>
             </div>
 
             {stage === "idle" && (
@@ -117,12 +117,12 @@ export function MissedCallDemo() {
               <div className="flex flex-1 flex-col items-center justify-center gap-4 px-6 text-center" role="status">
                 <span
                   className={`flex size-16 items-center justify-center rounded-full border ${
-                    stage === "ringing" ? "live-pulse border-agent-border bg-agent-fill text-signal" : "border-amber/40 text-amber"
+                    stage === "ringing" ? "live-pulse border-agent-border bg-agent-fill text-accent" : "border-warn/40 text-warn"
                   }`}
                 >
                   {stage === "ringing" ? <Phone size={24} strokeWidth={1.5} aria-hidden /> : <PhoneMissed size={24} strokeWidth={1.5} aria-hidden />}
                 </span>
-                <p className="text-[18px] font-semibold text-white">{stage === "ringing" ? c.ringing : c.missed}</p>
+                <p className="text-[18px] font-semibold text-fg">{stage === "ringing" ? c.ringing : c.missed}</p>
                 {stage === "missed" && <p className="text-[15px] text-body">{c.missedNote}</p>}
               </div>
             )}
@@ -130,7 +130,7 @@ export function MissedCallDemo() {
             {stage === "chat" && (
               <>
                 <div ref={scrollRef} className="scroll-thin flex-1 space-y-3 overflow-y-auto px-4 py-4" aria-live="polite">
-                  <p className="text-center font-mono text-[11px] uppercase tracking-[0.1em] text-amber">
+                  <p className="text-center font-mono text-[11px] uppercase tracking-[0.1em] text-warn">
                     {c.missed} · text sent in {textDelay}s
                   </p>
                   <Bubble role="agent" text={c.opening} />
@@ -140,15 +140,15 @@ export function MissedCallDemo() {
                   {busy && <Typing />}
                   {booking && (
                     <div className="rounded-[14px] border border-agent-border bg-agent-fill p-4">
-                      <p className="flex items-center gap-2 font-mono text-[12px] uppercase tracking-[0.1em] text-signal">
+                      <p className="flex items-center gap-2 font-mono text-[12px] uppercase tracking-[0.1em] text-accent">
                         <CalendarCheck size={16} strokeWidth={1.5} aria-hidden />
                         {c.booked}
                       </p>
-                      <p className="mt-2 text-[15px] font-semibold text-white">{booking.slot}</p>
+                      <p className="mt-2 text-[15px] font-semibold text-fg">{booking.slot}</p>
                       {booking.problem && <p className="mt-1 text-[14px] text-body">{booking.problem}</p>}
                     </div>
                   )}
-                  {offline && <p className="text-[14px] text-amber">{c.offline}</p>}
+                  {offline && <p className="text-[14px] text-warn">{c.offline}</p>}
                 </div>
                 {bubbles.length === 0 && !busy && (
                   <div className="flex flex-wrap gap-2 px-4 pb-3">
@@ -157,7 +157,7 @@ export function MissedCallDemo() {
                         key={s}
                         type="button"
                         onClick={() => submit(undefined, s)}
-                        className="cursor-pointer rounded-full border border-line px-3 py-1.5 text-[13px] text-body hover:border-line-strong hover:text-white"
+                        className="cursor-pointer rounded-full border border-line px-3 py-1.5 text-[13px] text-body hover:border-line-strong hover:text-fg"
                       >
                         {s}
                       </button>
@@ -175,7 +175,7 @@ export function MissedCallDemo() {
                     maxLength={300}
                     placeholder={c.placeholder}
                     disabled={offline || atLimit || Boolean(booking)}
-                    className="min-h-11 flex-1 rounded-full border border-line bg-graphite px-4 text-[15px] text-white placeholder:text-slate focus:border-signal focus:outline-none disabled:opacity-50"
+                    className="min-h-11 flex-1 rounded-full border border-line bg-graphite px-4 text-[15px] text-fg placeholder:text-slate focus:border-accent focus:outline-none disabled:opacity-50"
                   />
                   <button
                     type="submit"
@@ -206,14 +206,14 @@ export function MissedCallDemo() {
         {(booking || offline || atLimit) && (
           <div className="flex flex-wrap items-center gap-4">
             <AuditButton location="demo_missed_call">{c.cta}</AuditButton>
-            <button type="button" onClick={restart} className="inline-flex min-h-11 cursor-pointer items-center gap-2 text-[15px] text-body hover:text-white">
+            <button type="button" onClick={restart} className="inline-flex min-h-11 cursor-pointer items-center gap-2 text-[15px] text-body hover:text-fg">
               <RotateCcw size={16} strokeWidth={1.5} aria-hidden />
               {c.restart}
             </button>
           </div>
         )}
         {stage === "chat" && !booking && !offline && !atLimit && (
-          <button type="button" onClick={restart} className="inline-flex min-h-11 w-fit cursor-pointer items-center gap-2 text-[15px] text-body hover:text-white">
+          <button type="button" onClick={restart} className="inline-flex min-h-11 w-fit cursor-pointer items-center gap-2 text-[15px] text-body hover:text-fg">
             <RotateCcw size={16} strokeWidth={1.5} aria-hidden />
             {c.restart}
           </button>
@@ -228,7 +228,7 @@ function Bubble({ role, text }: { role: "user" | "agent"; text: string }) {
     <div className={`flex ${role === "user" ? "justify-end" : "justify-start"}`}>
       <p
         className={`max-w-[85%] whitespace-pre-line rounded-[18px] px-4 py-2.5 text-[15px] leading-snug ${
-          role === "user" ? "rounded-br-[6px] bg-signal text-ink" : "rounded-bl-[6px] border border-line bg-graphite text-white"
+          role === "user" ? "rounded-br-[6px] bg-signal text-ink" : "rounded-bl-[6px] border border-line bg-graphite text-fg"
         }`}
       >
         {text}

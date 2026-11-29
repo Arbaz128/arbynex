@@ -52,7 +52,7 @@ export default function SaasPage() {
           {build.map((b) => (
             <li key={b.title}>
               <Card className="h-full p-6">
-                <h3 className="text-[19px] font-semibold tracking-[-0.02em] text-white">{b.title}</h3>
+                <h3 className="text-[19px] font-semibold tracking-[-0.02em] text-fg">{b.title}</h3>
                 <p className="mt-2 text-[15px] leading-relaxed text-body">{b.text}</p>
               </Card>
             </li>
@@ -85,12 +85,12 @@ export default function SaasPage() {
       <section data-hide-sticky aria-labelledby="saas-cta" className="section-pad border-t border-line">
         <div className="container-site text-center">
           <p className="text-label text-slate">Pricing</p>
-          <h2 id="saas-cta" className="text-h2 mt-4 text-white tabular">From {usd(saasFrom)}.</h2>
+          <h2 id="saas-cta" className="text-h2 mt-4 text-fg tabular">From {usd(saasFrom)}.</h2>
           <p className="text-lead mx-auto mt-5 max-w-[560px] text-body">Fixed quote after a free scoping call. You own the code, the accounts and the data.</p>
           <ul className="mx-auto mt-8 flex max-w-[560px] flex-wrap justify-center gap-x-6 gap-y-2 text-[15px] text-body">
             {["Fixed price", "Weekly demos", "Full handover"].map((x) => (
               <li key={x} className="flex items-center gap-2">
-                <Check size={16} strokeWidth={1.5} className="text-signal" aria-hidden />
+                <Check size={16} strokeWidth={1.5} className="text-accent" aria-hidden />
                 {x}
               </li>
             ))}

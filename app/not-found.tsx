@@ -19,7 +19,7 @@ export default function NotFound() {
           <div className="w-full max-w-[560px] text-left">
             <NotFoundLog />
           </div>
-          <h1 className="text-h2 mt-12 text-white">This page isn&apos;t here.</h1>
+          <h1 className="text-h2 mt-12 text-fg">This page isn&apos;t here.</h1>
           <p className="mt-4 max-w-[480px] text-body">The link may be old, or the page has moved. These will get you back on track.</p>
           <div className="mt-8 flex flex-col items-center gap-5 sm:flex-row">
             <ButtonLink href="/audit">{cta.audit}</ButtonLink>
