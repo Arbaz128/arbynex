@@ -164,9 +164,30 @@ export async function readSite(raw: string): Promise<SiteContext> {
   const extra = await Promise.allSettled(usefulLinks(first.html, first.url).map((u) => fetchHtml(u)));
   for (const r of extra) if (r.status === "fulfilled") parts.push(`\nPage: ${r.value.url.pathname}`, textOf(r.value.html));
 
-  const content = parts.filter(Boolean).join("\n").slice(0, MAX_CONTENT_CHARS);
+  let content = parts.filter(Boolean).join("\n").slice(0, MAX_CONTENT_CHARS);
+  // Sites built as JavaScript apps (React/Vite, Lovable, Bolt) send an empty shell.
+  // Fall back to a reader that renders the page. The URL was already checked above.
+  if (content.replace(/\s/g, "").length < 200) {
+    const rendered = await renderedText(first.url);
+    if (rendered) content = `Page: ${first.url.pathname || "/"}\n${rendered}`.slice(0, MAX_CONTENT_CHARS);
+  }
   if (content.replace(/\s/g, "").length < 200) throw new ReadError("empty");
   return { name: name.slice(0, 80), host, content };
+}
+
+/** Text of a JavaScript-rendered page via Jina Reader (free, no key). Null on any failure. */
+async function renderedText(url: URL): Promise<string | null> {
+  try {
+    const res = await fetch(`https://r.jina.ai/${url.href}`, {
+      headers: { Accept: "text/plain", "X-Return-Format": "text", "X-No-Cache": "true" },
+      signal: AbortSignal.timeout(15000),
+    });
+    if (!res.ok) return null;
+    const text = (await res.text()).slice(0, MAX_CONTENT_CHARS * 2);
+    return text.replace(/[ \t\f\v]+/g, " ").replace(/\s*\n\s*/g, "\n").replace(/\n{2,}/g, "\n").trim();
+  } catch {
+    return null;
+  }
 }
 
 /* Signing: the context travels with the chat, and the server only trusts it if the signature matches. */

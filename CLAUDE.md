@@ -3,7 +3,7 @@
 # ARBYNEX website: rules for every session
 
 ARBYNEX = **AI Agents as a Service**. Master line: **AI agents, built and run for you.**
-The public site lives in `app/(site)`. `/admin`, `/api/admin/*`, `/demo` and `/api/chat` are internal tools: leave them alone unless asked.
+The public site lives in `app/(site)`. `/admin`, `/api/admin/*` and `/api/chat` are internal tools: leave them alone unless asked. `/demo` is retired and redirects to `/try`.
 
 ## Read the docs first
 Next.js 16, React 19.3, Tailwind v4, AI SDK v7, Motion. APIs differ from older training data.
@@ -30,7 +30,7 @@ Changing a price in `pricing.ts` updates pages, schema, llms.txt and the site ag
 ## Brand
 - Colours (tokens in `app/globals.css` `@theme`): ink `#0B0F19` (base), graphite `#161C2A` (cards), line `#232B3D`, line-strong `#2F3A52`, signal `#2CE5A7` (the one accent, ~10%), signal-deep `#0B7A5A` (accent on paper), agent-fill/border `#0F2A23`/`#1E6B54`, amber `#FFB020` (ONLY waiting/missed/needs approval), slate `#8B95A7`, body `#C3CAD6`, paper `#F4F6F8`, slate-deep `#4A5365`.
 - Never: Signal or Slate text on Paper. No gradients, glows, blobs, glassmorphism, red.
-- Themes: light, dark and system (default). Preference in localStorage `arbynex-theme`, applied before paint by `themeScript` (`lib/theme.ts`, inlined in `app/layout.tsx`). Toggle in the header, Light/Dark/System in the footer. `/admin` and `/demo` stay dark.
+- Themes: light, dark and system (default). Preference in localStorage `arbynex-theme`, applied before paint by `themeScript` (`lib/theme.ts`, inlined in `app/layout.tsx`). Toggle in the header, Light/Dark/System in the footer. `/admin` stays dark.
 - Theme-aware classes: `bg-canvas` (page), `text-fg` (primary text), `text-accent`/`border-accent` (Signal as text or border; Signal-deep on light), `text-warn` (Amber text). `graphite`, `line`, `slate`, `body`, `agent-*` switch automatically. `ink`, `white`, `signal`, `amber`, `paper` are constants: use `bg-ink text-white` only for elements that must stay dark (paper buttons, badges, dialog scrims). Never `text-white` or `text-signal` for normal text.
 - Status dots: green = done/live, white = handed to a human, amber = waiting.
 - Type: Geist (600 headlines, 400 body), Geist Mono for labels, times, numbers. Utilities: `text-display`, `text-h2`, `text-h3`, `text-lead`, `text-label`, `tabular`.

@@ -50,7 +50,7 @@ See section 8 (filled after the QA run).
 - [ ] Legal review of /privacy and /terms
 - [ ] Optional: voice demo number → `NEXT_PUBLIC_VOICE_DEMO_NUMBER`
 - [ ] Real testimonials (with `approved: true`) when available
-- [ ] Decide whether `/demo` stays public (it is out of the sitemap)
+- [x] `/demo` retired (29 Nov 2026): 308 redirect to `/try`
 - [ ] The `arbaz@arbynex.com` mailbox must exist (it replaced the old Gmail address)
 
 ## 4. Every TODO(arbaz)
@@ -74,7 +74,7 @@ See section 8 (filled after the QA run).
 | Old | New | How |
 |---|---|---|
 | `/` | `/` | same |
-| `/demo` | `/demo` | kept |
+| `/demo` | `/try` | 308 in `next.config.ts` (old med spa demo retired) |
 | `/#services`, `/#ai` | `/#agents` | alias anchors on the home page |
 | `/#process` | `/#how-it-works` | alias anchor |
 | `/#contact` | `/#book` | alias anchor |

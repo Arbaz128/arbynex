@@ -10,7 +10,7 @@ const EVENT = "arbynex:theme";
 const COLORS: Record<Theme, string> = { dark: "#0B0F19", light: "#FFFFFF" };
 
 /** Internal tools stay dark: they use the legacy dark-only palette. */
-const DARK_ONLY = /^\/(admin|demo)(\/|$)/;
+const DARK_ONLY = /^\/admin(\/|$)/;
 
 /** Runs in <head> before paint. Keep it small, dependency-free and in sync with resolve() below. */
 export const themeScript = `(function(){try{var d=document.documentElement,p=localStorage.getItem("${THEME_KEY}");if(p!=="light"&&p!=="dark")p="system";var t=p==="system"?(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"):p;if(${DARK_ONLY}.test(location.pathname))t="dark";d.setAttribute("data-theme",t);d.style.colorScheme=t}catch(e){}})()`;
