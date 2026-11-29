@@ -42,8 +42,13 @@ test("footer offers light, dark and system", async ({ page }) => {
   expect(await stored(page)).toBeNull();
 });
 
-test("internal /demo stays dark", async ({ page }) => {
+test("internal /admin stays dark", async ({ page }) => {
   await page.emulateMedia({ colorScheme: "light" });
-  await page.goto("/demo");
+  await page.goto("/admin");
   expect(await theme(page)).toBe("dark");
+});
+
+test("old /demo redirects to /try", async ({ page }) => {
+  await page.goto("/demo");
+  await expect(page).toHaveURL(/\/try$/);
 });

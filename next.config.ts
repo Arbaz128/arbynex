@@ -39,9 +39,10 @@ const nextConfig: NextConfig = {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
   async redirects() {
-    // Old site only had "/" and "/demo" (kept). Old section anchors (#services,
+    // Old site only had "/" and "/demo" (retired: it now redirects to /try). Old section anchors (#services,
     // #ai, #process, #contact) are handled by alias IDs on the new home page.
     return [
+      { source: "/demo", destination: "/try", permanent: true },
       { source: "/contact", destination: "/audit", permanent: true },
       { source: "/services", destination: "/agents", permanent: true },
       { source: "/agents/sales-agent", destination: "/agents/sales-lead-agent", permanent: true },
