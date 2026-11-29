@@ -12,47 +12,14 @@ export const home = {
   proof: [
     "3 years shipping production software for US clients",
     "Payment → live server in 2–5 min, no human",
-    "Meta Graph API messaging automation",
-    "Stripe billing",
     "50+ AI tools shipped",
   ],
-  whyNow: {
-    eyebrow: "Why now",
-    h2: "AI agents went from pilot to standard in a year.",
-    lead: "The question is no longer whether to use them. It's who builds them properly, and who keeps them running.",
-  },
   agents: {
     eyebrow: "The agents",
     h2: "Six agents. One team running them.",
     lead: "Start with the one that saves your team the most hours. Add more when it's paying for itself.",
     saasLine: "Need a product, not an agent? We also build custom SaaS and MVPs",
     cardLink: "See how it works",
-  },
-  service: {
-    eyebrow: "As a Service",
-    h2: "You don't get a tool to manage. You get agents that work.",
-    columns: [
-      {
-        n: "01",
-        title: "Build",
-        text: "We map the workflow, connect your tools and set the rules: what the agent may do, what needs approval, when to hand off. You see a working demo on your own data within 72 hours.",
-        detail: ["Rule", "Refunds over $200 → approval"],
-      },
-      {
-        n: "02",
-        title: "Run",
-        text: "We host, monitor and maintain it. Every action is logged where you can read it. Monitoring alerts us the moment something looks off.",
-        detail: ["Monitor", "Uptime check · every 60s"],
-      },
-      {
-        n: "03",
-        title: "Improve",
-        text: "Every month we review the logs, fix what was missed and add what's next. You get a short report: what the agent did, what changed, what's planned.",
-        detail: ["Report", "Monthly · 3 fixes · 1 new skill"],
-      },
-    ],
-    ownership:
-      "You own everything: the code, the accounts, the prompts and the data. If you ever leave, it all stays with you.",
   },
   how: {
     eyebrow: "How it works",
@@ -64,6 +31,13 @@ export const home = {
       { n: "04", title: "Launch with guardrails", text: "It starts with human approval on the sensitive steps. We widen its freedom only as it proves accurate." },
       { n: "05", title: "Run and improve, monthly", text: "Monitoring, logs, a monthly report and new skills as your business changes." },
     ],
+    promises: [
+      "Acts only on information you approved",
+      "Hands off to a person when unsure",
+      "Logs every action where you can read it",
+    ],
+    ownership:
+      "You own everything: the code, the accounts, the prompts and the data. If you ever leave, it all stays with you.",
     cta: "Start with step 01: book your free AI audit",
   },
   reliability: {
@@ -83,6 +57,7 @@ export const home = {
     eyebrow: "Don't take our word for it",
     h2: "Talk to one of our agents.",
     lead: "This is a real ARBYNEX agent. Ask about pricing, what an agent could do for your business, or book your audit. Watch its log: every step it takes is recorded.",
+    tryLink: "Or try an agent trained on your own website",
   },
   pricing: {
     eyebrow: "Pricing",
@@ -107,6 +82,9 @@ export const home = {
   founder: {
     eyebrow: "Who you'll work with",
     h2: "Muhammad Arbaz, Founder",
+    workLink: "See what I've built",
+    aboutLead:
+      "Three years of production software for US clients, now applied to AI agents. You work with me directly, from the first audit to every monthly report.",
     copy: "I've spent three years shipping production software for US clients: messaging automation on the Meta Graph API, Stripe billing, and a hosting platform that takes a customer from payment to a live server in minutes with no human involved. ARBYNEX applies the same discipline to AI agents. We build them properly, run them, and keep improving them. You'll work with me directly.",
     // TODO(arbaz): approve quote
     quote: "An agent that works in a demo is easy. An agent that still works at 2 AM on a Sunday is the job.",

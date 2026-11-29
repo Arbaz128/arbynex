@@ -1,7 +1,7 @@
 import { ViewTransition } from "react";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
-import { agents } from "@/content/agents";
+import { agents, agentsIndex } from "@/content/agents";
 import { reliabilityRows } from "@/content/agent-log";
 import { home } from "@/content/home";
 import { verifiedStats } from "@/content/stats";
@@ -13,7 +13,7 @@ import { AuditButton } from "../AuditButton";
 
 export function WhyNow() {
   const s = verifiedStats();
-  const h = home.whyNow;
+  const h = agentsIndex.whyNow;
   if (s.length === 0) return null;
   return (
     <Section labelledBy="why-now-title">
@@ -97,31 +97,6 @@ export function AgentsGrid({ headingLevel = "h2" }: { headingLevel?: "h2" | "h1"
   );
 }
 
-export function AsAService() {
-  const h = home.service;
-  return (
-    <Section surface="paper" labelledBy="service-title">
-      <SectionHeader id="service-title" eyebrow={h.eyebrow} title={h.h2} surface="paper" />
-      <ol className="mt-14 grid gap-4 lg:grid-cols-3">
-        {h.columns.map((c) => (
-          <li key={c.n} className="reveal">
-            <Card surface="paper" className="flex h-full flex-col p-6 md:p-8">
-              <p className="font-mono text-[40px] font-medium leading-none tracking-[-0.02em] text-ink tabular">{c.n}</p>
-              <h3 className="text-h3 mt-6 text-ink">{c.title}</h3>
-              <p className="mt-3 text-[16px] leading-relaxed text-slate-deep">{c.text}</p>
-              <p className="mt-auto flex items-center gap-2 pt-6 font-mono text-[12px] text-slate-deep">
-                <span className="rounded-full border border-slate-deep/30 px-2 py-0.5 uppercase tracking-[0.1em]">{c.detail[0]}</span>
-                <span>{c.detail[1]}</span>
-              </p>
-            </Card>
-          </li>
-        ))}
-      </ol>
-      <p className="mt-10 max-w-[760px] text-[19px] font-semibold leading-snug tracking-[-0.01em] text-ink">{h.ownership}</p>
-    </Section>
-  );
-}
-
 export function HowItWorks() {
   const h = home.how;
   return (
@@ -146,8 +121,21 @@ export function HowItWorks() {
           ))}
         </ol>
       </div>
-      <div className="mt-14">
-        <AuditButton location="how_it_works" className="whitespace-normal text-center">{h.cta}</AuditButton>
+      <div className="mt-16 grid gap-8 border-t border-line pt-10 lg:grid-cols-12 lg:gap-10">
+        <ul className="grid gap-3 lg:col-span-5">
+          {h.promises.map((p) => (
+            <li key={p} className="flex items-center gap-3 text-[16px] text-white">
+              <Check size={18} strokeWidth={1.5} aria-hidden className="shrink-0 text-signal" />
+              {p}
+            </li>
+          ))}
+        </ul>
+        <div className="lg:col-span-7">
+          <p className="max-w-[620px] text-[17px] leading-relaxed text-body">{h.ownership}</p>
+          <div className="mt-6">
+            <AuditButton location="how_it_works" className="whitespace-normal text-center">{h.cta}</AuditButton>
+          </div>
+        </div>
       </div>
     </Section>
   );

@@ -82,7 +82,7 @@ export default async function AgentPage({ params }: PageProps<"/agents/[slug]">)
             mode="live"
             rows={pool}
             title={`Agent log · ${a.shortName}`}
-            agentsLive={1}
+            showLive={false}
             caption="Illustrative activity"
             summary={`Example activity log for the ${a.name}.`}
           />

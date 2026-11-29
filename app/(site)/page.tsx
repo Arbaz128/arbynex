@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
 import { home } from "@/content/home";
-import { faq } from "@/content/faq";
+import { homeFaq } from "@/content/faq";
 import { site } from "@/content/site";
+import { homeServicesScene } from "@/content/scenes";
 import { Hero, ProofStrip } from "@/components/site/home/Hero";
-import { AgentsGrid, AsAService, HowItWorks, Reliability, WhyNow } from "@/components/site/home/Sections";
-import { FaqSection, FinalCta, Founder, PricingSection, ProofWork } from "@/components/site/home/Sections2";
+import { AgentsGrid, HowItWorks } from "@/components/site/home/Sections";
+import { FaqSection, FinalCta, Founder, PricingSection } from "@/components/site/home/Sections2";
 import { IndustryTabs } from "@/components/site/home/IndustryTabs";
-import { LazyCalculator, LazyLiveAgent } from "@/components/site/LazyIslands";
+import { LazyLiveAgent } from "@/components/site/LazyIslands";
+import { SceneVideo } from "@/components/site/SceneVideo";
 import { Section, SectionHeader, TextLink } from "@/components/site/ui";
 import { JsonLd } from "@/components/site/JsonLd";
-import { SceneVideo } from "@/components/site/SceneVideo";
-import { homeServicesScene } from "@/content/scenes";
 import { faqSchema, graph } from "@/lib/schema";
 
 export const metadata: Metadata = {
@@ -21,27 +21,29 @@ export const metadata: Metadata = {
   openGraph: { url: site.url, title: "ARBYNEX: AI agents, built and run for you" },
 };
 
+// Order: what it is → see it work → what you get → how it works (and why it's
+// safe) → who it's for → price → who you'll work with → questions → book.
 export default function HomePage() {
   return (
     <>
-      <JsonLd data={graph(faqSchema(faq))} />
+      <JsonLd data={graph(faqSchema(homeFaq))} />
       <Hero />
       <ProofStrip />
-      <WhyNow />
-      <AgentsGrid />
-      <AsAService />
-      <HowItWorks />
-      <Reliability />
 
       <Section id="live-agent" labelledBy="live-title">
         <SectionHeader id="live-title" eyebrow={home.live.eyebrow} title={home.live.h2} lead={home.live.lead} />
         <div className="mt-12">
           <LazyLiveAgent />
         </div>
+        <p className="mt-8">
+          <TextLink href="/try">
+            {home.live.tryLink} <span aria-hidden>→</span>
+          </TextLink>
+        </p>
       </Section>
 
-      <PricingSection />
-      <ProofWork />
+      <AgentsGrid />
+      <HowItWorks />
 
       <Section labelledBy="industries-title">
         <SectionHeader id="industries-title" eyebrow={home.industries.eyebrow} title={home.industries.h2} />
@@ -51,20 +53,9 @@ export default function HomePage() {
         <IndustryTabs />
       </Section>
 
-      <Section labelledBy="calc-title">
-        <SectionHeader id="calc-title" eyebrow={home.calculator.eyebrow} title={home.calculator.h2} />
-        <div className="mt-12">
-          <LazyCalculator compact />
-        </div>
-        <p className="mt-6">
-          <TextLink href="/pricing#calculator">
-            {home.calculator.link} <span aria-hidden>→</span>
-          </TextLink>
-        </p>
-      </Section>
-
+      <PricingSection />
       <Founder />
-      <FaqSection />
+      <FaqSection items={homeFaq} />
       <FinalCta />
     </>
   );

@@ -6,10 +6,28 @@ export type Industry = {
   firstAgent: string;
   handles: [string, string, string];
   note?: string;
+  link?: { href: string; label: string };
   log: LogRow[];
 };
 
 export const industries: Industry[] = [
+  {
+    id: "home-services",
+    label: "Home services",
+    firstAgent: "Sales & Lead Agent with missed-call text-back",
+    handles: [
+      "Missed calls answered by text within seconds",
+      "Quote requests qualified and jobs booked",
+      "Follow-ups until there's an answer",
+    ],
+    link: { href: "/home-services", label: "See the missed-call demo" },
+    log: [
+      { time: "07:55", state: "done", agent: "Sales", action: "Missed call → text sent in 5s" },
+      { time: "07:58", state: "done", agent: "Sales", action: "Leaking water heater · ZIP confirmed" },
+      { time: "08:02", state: "done", agent: "Sales", action: "Visit booked Tue 09:00", chip: "booked" },
+      { time: "20:40", state: "done", agent: "Sales", action: "Website form → reply in 8s" },
+    ],
+  },
   {
     id: "ecommerce",
     label: "E-commerce",
@@ -45,18 +63,6 @@ export const industries: Industry[] = [
       { time: "10:15", state: "done", agent: "Voice", action: "Appointment moved to Wed 11:30" },
       { time: "13:00", state: "done", agent: "Voice", action: "Tomorrow's reminders sent · 24" },
       { time: "17:48", state: "handoff", agent: "Voice", action: "Clinical question → message to front desk" },
-    ],
-  },
-  {
-    id: "service",
-    label: "Service businesses",
-    firstAgent: "Sales & Lead Agent",
-    handles: ["Quote requests", "Scheduling", "Follow-ups until there's an answer"],
-    log: [
-      { time: "07:55", state: "done", agent: "Sales", action: "Quote request → replied in 9s" },
-      { time: "08:02", state: "done", agent: "Sales", action: "Site visit booked Tue 09:00" },
-      { time: "15:20", state: "done", agent: "Sales", action: "Follow-up #2 sent · 2 replies" },
-      { time: "20:40", state: "done", agent: "Sales", action: "Website form → reply in 8s" },
     ],
   },
   {
