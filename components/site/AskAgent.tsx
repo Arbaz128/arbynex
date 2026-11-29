@@ -49,7 +49,7 @@ export function AskAgent() {
         onClick={() => show("pill")}
         aria-haspopup="dialog"
         className={`fixed bottom-[84px] end-4 z-30 flex min-h-11 items-center gap-2 rounded-full border border-line bg-graphite py-2 ps-2 pe-4 text-[14px] font-medium text-white transition-[border-color,transform] duration-150 hover:-translate-y-px hover:border-line-strong md:bottom-6 md:end-6 ${
-          pathname === "/audit" ? "hidden md:flex" : ""
+          ["/audit", "/try", "/home-services"].includes(pathname) ? "hidden md:flex" : ""
         } ${open ? "invisible" : ""}`}
       >
         <span className="flex size-7 items-center justify-center rounded-full border border-agent-border bg-agent-fill">
