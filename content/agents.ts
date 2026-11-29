@@ -9,7 +9,7 @@ export type AgentExample =
   | { kind: "run"; title: string; log: LogRow[] }
   | { kind: "report"; title: string; kpis: { label: string; value: string; change: string; flagged?: boolean }[]; log: LogRow[] };
 
-export type Faq = { q: string; a: string };
+export type Faq = { q: string; a: string; home?: boolean };
 
 export type Agent = {
   slug: string;
@@ -424,6 +424,15 @@ export const agents: Agent[] = [
     metaDescription: "Custom multi-step AI agents across your internal tools and APIs, and AI built into the software you already run. Engineered like production software.",
   },
 ];
+
+/** Agents index page: the market context shown under the grid. */
+export const agentsIndex = {
+  whyNow: {
+    eyebrow: "Why now",
+    h2: "AI agents went from pilot to standard in a year.",
+    lead: "The question is no longer whether to use them. It's who builds them properly, and who keeps them running.",
+  },
+};
 
 export function getAgent(slug: string): Agent | undefined {
   return agents.find((a) => a.slug === slug);

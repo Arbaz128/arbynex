@@ -28,7 +28,16 @@ See section 8 (filled after the QA run).
 - **Leads**: audit form and site-agent leads go to your n8n `contact` webhook (`N8N_BASE_URL/webhook/contact`, payload per docs/n8n-setup.md §4) and by email once Resend is set. If both fail in production, the visitor sees a clear message with the email address.
 - **Booking**: without a Cal.com link, "Pick a time" opens /audit.
 
+## 2c. Trust and conversion pass (29 Nov 2026)
+- **Home page cut from 16 to 9 sections** (~10.6 screens on desktop, was ~16): live agent moved up; As a Service + Reliability merged into How it works; Why now, Reliability moved to /agents; calculator lives on /pricing; case studies on /work (linked from Founder); FAQ shows 6 questions (schema matches).
+- **No LIVE badges** on illustrative logs (hero, agent pages).
+- **Home services first** in "Who it's for", linked to the new **/home-services** page.
+- **/home-services**: live missed-call text-back demo (fictional "Northside Plumbing", labelled), real AI via `/api/try/chat` with a `book_visit` tool.
+- **/try**: visitor enters their website; `/api/try/read` reads up to 3 public pages (http(s) only, public IPs only, 6s/1.5 MB caps, signed context) and the agent answers from them. Limits: 6 site reads and 40 demo messages per IP per hour.
+- Scene videos on agent pages and home (sound on by default, muted fallback until first interaction).
+
 ## 3. What Arbaz must provide
+- [ ] **Most urgent:** Cal.com link. Live site currently shows "Booking calendar not available" on every booking CTA
 - [ ] Confirm the founder photo in `public/arbaz-photo.jpeg` is the one to use (it is used on Home and About)
 - [ ] WhatsApp number → `NEXT_PUBLIC_WHATSAPP_NUMBER` (links stay hidden until set)
 - [ ] Cal.com event link → `NEXT_PUBLIC_CAL_LINK` (mailto fallback until set)

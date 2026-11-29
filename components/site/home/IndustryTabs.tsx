@@ -4,6 +4,7 @@ import { useRef, useState, type KeyboardEvent } from "react";
 import { Check } from "lucide-react";
 import { industries } from "@/content/industries";
 import { AgentLog } from "../AgentLog";
+import { TextLink } from "../ui";
 
 /** WAI-ARIA tabs with automatic activation and arrow/Home/End keys. */
 export function IndustryTabs() {
@@ -72,6 +73,13 @@ export function IndustryTabs() {
             ))}
           </ul>
           {ind.note && <p className="mt-6 max-w-[520px] text-[15px] leading-relaxed text-slate">{ind.note}</p>}
+          {ind.link && (
+            <p className="mt-6">
+              <TextLink href={ind.link.href}>
+                {ind.link.label} <span aria-hidden>→</span>
+              </TextLink>
+            </p>
+          )}
         </div>
         <div className="lg:col-span-6">
           <AgentLog

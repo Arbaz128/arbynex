@@ -1,6 +1,8 @@
 export const routes = [
   "/",
   "/agents",
+  "/home-services",
+  "/try",
   "/agents/customer-support-agent",
   "/agents/operations-agent",
   "/agents/sales-lead-agent",

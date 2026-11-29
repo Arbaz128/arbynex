@@ -62,6 +62,7 @@ export const cta = {
 export type NavLink = { label: string; href: string };
 
 export const nav: NavLink[] = [
+  { label: "Try it", href: "/try" },
   { label: "How it works", href: "/#how-it-works" },
   { label: "Pricing", href: "/pricing" },
   { label: "Work", href: "/work" },
@@ -69,6 +70,8 @@ export const nav: NavLink[] = [
 ];
 
 export const footerCompany: NavLink[] = [
+  { label: "Try it on your website", href: "/try" },
+  { label: "Home services", href: "/home-services" },
   { label: "How it works", href: "/#how-it-works" },
   { label: "Pricing", href: "/pricing" },
   { label: "Work", href: "/work" },

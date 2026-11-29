@@ -35,8 +35,8 @@ export function Hero() {
         <div className="w-full max-w-[640px] xl:col-span-5 xl:max-w-none">
           <AgentLog
             mode="live"
-            title="Agent log"
-            agentsLive={4}
+            title="Agent log · example"
+            showLive={false}
             rows={dayLog}
             initialRows={heroInitialRows}
             summary={h.logSummary}
@@ -51,12 +51,12 @@ export function Hero() {
 export function ProofStrip() {
   return (
     <section aria-label="Track record" className="border-y border-line bg-ink">
-      <ul className="container-site scroll-thin flex snap-x snap-mandatory overflow-x-auto xl:grid xl:grid-cols-5 xl:overflow-visible">
+      <ul className="container-site scroll-thin flex snap-x snap-mandatory overflow-x-auto md:grid md:grid-cols-3 md:overflow-visible">
         {home.proof.map((p, i) => (
           <li
             key={p}
-            className={`flex shrink-0 snap-start items-start gap-2.5 whitespace-nowrap py-5 pe-6 font-mono text-[12px] font-medium uppercase leading-[1.7] tracking-[0.1em] text-slate xl:min-w-0 xl:whitespace-normal xl:py-6 xl:pe-5 ${
-              i > 0 ? "border-s border-line ps-6 xl:ps-5" : ""
+            className={`flex shrink-0 snap-start items-start gap-2.5 whitespace-nowrap py-5 pe-6 font-mono text-[12px] font-medium uppercase leading-[1.7] tracking-[0.1em] text-slate md:min-w-0 md:whitespace-normal md:py-6 md:pe-5 ${
+              i > 0 ? "border-s border-line ps-6 md:ps-5" : ""
             }`}
           >
             <span aria-hidden className="mt-[0.6em] inline-block size-1.5 shrink-0 rounded-full bg-signal" />

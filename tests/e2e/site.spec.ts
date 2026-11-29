@@ -47,10 +47,10 @@ test("mobile menu opens as a dialog", async ({ page }) => {
 
 test("industry tabs switch with arrow keys", async ({ page }) => {
   await page.goto("/");
-  const first = page.getByRole("tab", { name: "E-commerce" });
+  const first = page.getByRole("tab", { name: "Home services" });
   await first.focus();
   await page.keyboard.press("ArrowRight");
-  await expect(page.getByRole("tab", { name: "Real estate" })).toHaveAttribute("aria-selected", "true");
+  await expect(page.getByRole("tab", { name: "E-commerce" })).toHaveAttribute("aria-selected", "true");
 });
 
 test("FAQ accordion expands", async ({ page }) => {

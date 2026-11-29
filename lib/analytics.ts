@@ -14,7 +14,10 @@ export type EventName =
   | "whatsapp_click"
   | "email_click"
   | "agent_page_view"
-  | "pricing_view";
+  | "pricing_view"
+  | "demo_start"
+  | "demo_booked"
+  | "demo_site_built";
 
 type Props = Record<string, string | number | boolean | null>;
 

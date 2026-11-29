@@ -109,6 +109,9 @@ export function Founder() {
             &ldquo;{h.quote}&rdquo;
           </blockquote>
           <p className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-[15px]">
+            <TextLink href="/work">
+              {h.workLink} <span aria-hidden>→</span>
+            </TextLink>
             <a href={site.contact.linkedinFounder} target="_blank" rel="noopener" className="underline underline-offset-[3px] text-signal">
               LinkedIn (founder)
             </a>

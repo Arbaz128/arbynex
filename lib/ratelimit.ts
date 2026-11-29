@@ -40,6 +40,8 @@ function make(prefix: string, max: number, window: `${number} ${"s" | "m" | "h" 
 
 export const agentPerIp = make("agent-ip", 20, "1 h", 3_600_000);
 export const agentGlobalDaily = make("agent-global", 2000, "1 d", 86_400_000);
+export const demoPerIp = make("demo-ip", 40, "1 h", 3_600_000);
+export const demoFetchPerIp = make("demo-fetch-ip", 6, "1 h", 3_600_000);
 export const formPerIp = make("form-ip", 5, "1 h", 3_600_000);
 
 export function clientIp(req: Request): string {
