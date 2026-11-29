@@ -46,7 +46,7 @@ export function StickyCta() {
 
   return (
     <div
-      className={`fixed inset-x-0 bottom-0 z-30 border-t border-line bg-ink/95 px-4 py-3 transition-transform duration-200 ease-[var(--ease-brand)] md:hidden ${
+      className={`fixed inset-x-0 bottom-0 z-30 border-t border-line bg-canvas/95 px-4 py-3 transition-transform duration-200 ease-[var(--ease-brand)] md:hidden ${
         show ? "translate-y-0" : "translate-y-full"
       }`}
       aria-hidden={!show}

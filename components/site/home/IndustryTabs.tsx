@@ -47,7 +47,7 @@ export function IndustryTabs() {
             tabIndex={idx === active ? 0 : -1}
             onClick={() => setActive(idx)}
             className={`min-h-11 shrink-0 rounded-full border px-4 text-[15px] transition-colors duration-150 ${
-              idx === active ? "border-signal bg-agent-fill text-white" : "border-line text-body hover:border-line-strong hover:text-white"
+              idx === active ? "border-accent bg-agent-fill text-fg" : "border-line text-body hover:border-line-strong hover:text-fg"
             }`}
           >
             {i.label}
@@ -63,11 +63,11 @@ export function IndustryTabs() {
       >
         <div className="lg:col-span-6">
           <p className="text-label text-slate">Usual first agent</p>
-          <h3 className="text-h3 mt-3 text-white">{ind.firstAgent}</h3>
+          <h3 className="text-h3 mt-3 text-fg">{ind.firstAgent}</h3>
           <ul className="mt-6 grid gap-3">
             {ind.handles.map((h) => (
               <li key={h} className="flex gap-3 text-[16px] text-body">
-                <Check size={18} strokeWidth={1.5} aria-hidden className="mt-0.5 shrink-0 text-signal" />
+                <Check size={18} strokeWidth={1.5} aria-hidden className="mt-0.5 shrink-0 text-accent" />
                 {h}
               </li>
             ))}

@@ -31,8 +31,8 @@ export function AgentExample({ example }: { example: Example }) {
               ) : (
                 <li key={i} className={m.from === "agent" ? "flex justify-end" : "flex justify-start"}>
                   <p
-                    className={`max-w-[85%] rounded-[12px] px-4 py-3 text-[15px] leading-relaxed text-white ${
-                      m.from === "agent" ? "border border-agent-border bg-agent-fill" : "border border-line bg-ink"
+                    className={`max-w-[85%] rounded-[12px] px-4 py-3 text-[15px] leading-relaxed text-fg ${
+                      m.from === "agent" ? "border border-agent-border bg-agent-fill" : "border border-line bg-canvas"
                     }`}
                   >
                     <span className="sr-only">{m.from === "agent" ? "Agent: " : "Customer: "}</span>
@@ -45,10 +45,10 @@ export function AgentExample({ example }: { example: Example }) {
         ) : (
           <dl className="grid gap-3 p-5 sm:grid-cols-3">
             {example.kpis.map((k) => (
-              <div key={k.label} className={`rounded-[10px] border p-4 ${k.flagged ? "border-amber/50" : "border-line"} bg-ink`}>
+              <div key={k.label} className={`rounded-[10px] border p-4 ${k.flagged ? "border-warn/50" : "border-line"} bg-canvas`}>
                 <dt className="font-mono text-[12px] uppercase tracking-[0.12em] text-slate">{k.label}</dt>
-                <dd className="mt-2 text-[26px] font-semibold tracking-[-0.02em] text-white tabular">{k.value}</dd>
-                <dd className={`mt-1 text-[13px] ${k.flagged ? "text-amber" : "text-body"}`}>{k.change}</dd>
+                <dd className="mt-2 text-[26px] font-semibold tracking-[-0.02em] text-fg tabular">{k.value}</dd>
+                <dd className={`mt-1 text-[13px] ${k.flagged ? "text-warn" : "text-body"}`}>{k.change}</dd>
               </div>
             ))}
           </dl>

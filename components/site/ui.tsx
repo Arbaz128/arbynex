@@ -11,12 +11,12 @@ const base =
 export function buttonClass(variant: "primary" | "secondary" = "primary", surface: Surface = "ink") {
   if (variant === "primary") {
     return surface === "paper"
-      ? cx(base, "bg-ink text-white hover:-translate-y-px hover:bg-graphite focus-visible:outline-signal-deep")
-      : cx(base, "bg-signal text-ink hover:-translate-y-px hover:bg-signal-hover focus-visible:outline-signal");
+      ? cx(base, "bg-ink text-white hover:-translate-y-px hover:bg-ink-raised focus-visible:outline-signal-deep")
+      : cx(base, "bg-signal text-ink hover:-translate-y-px hover:bg-signal-hover focus-visible:outline-accent");
   }
   return surface === "paper"
     ? cx(base, "border border-slate-deep/40 text-ink hover:border-ink")
-    : cx(base, "border border-line text-white hover:border-line-strong");
+    : cx(base, "border border-line text-fg hover:border-line-strong");
 }
 
 export function ButtonLink({
@@ -38,7 +38,7 @@ export function TextLink({
       {...props}
       className={cx(
         "underline underline-offset-[3px] decoration-1 hover:decoration-2",
-        surface === "paper" ? "text-signal-deep" : "text-signal",
+        surface === "paper" ? "text-signal-deep" : "text-accent",
         className,
       )}
     />
@@ -82,7 +82,7 @@ export function Chip({ children, tone = "agent", className }: { children: ReactN
     <span
       className={cx(
         "inline-flex items-center rounded-full px-2.5 py-1 font-mono text-[11px] font-medium uppercase tracking-[0.1em] leading-none",
-        tone === "agent" && "bg-agent-fill border border-agent-border text-signal",
+        tone === "agent" && "bg-agent-fill border border-agent-border text-accent",
         tone === "neutral" && "border border-line text-body",
         tone === "paper" && "border border-slate-deep/30 text-slate-deep bg-white",
         className,
@@ -94,7 +94,7 @@ export function Chip({ children, tone = "agent", className }: { children: ReactN
 }
 
 const surfaceClass: Record<Surface, string> = {
-  ink: "bg-ink",
+  ink: "bg-canvas",
   graphite: "bg-graphite border-y border-line",
   paper: "bg-paper text-slate-deep on-paper",
 };
@@ -142,7 +142,7 @@ export function SectionHeader({
   return (
     <div className={cx("max-w-[680px]", className)}>
       {eyebrow && <Eyebrow surface={surface}>{eyebrow}</Eyebrow>}
-      <h2 id={id} className={cx("text-h2 mt-4", onPaper ? "text-ink" : "text-white")}>
+      <h2 id={id} className={cx("text-h2 mt-4", onPaper ? "text-ink" : "text-fg")}>
         {title}
       </h2>
       {lead && <p className={cx("text-lead mt-5", onPaper ? "text-slate-deep" : "text-body")}>{lead}</p>}

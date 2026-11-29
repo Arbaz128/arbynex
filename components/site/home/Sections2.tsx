@@ -38,7 +38,7 @@ export function CaseCards({ headingLevel = "h3" }: { headingLevel?: "h2" | "h3" 
       {cases.map((c) => (
         <li key={c.slug} className="reveal">
           <Link href={`/work/${c.slug}`} className="group flex h-full flex-col rounded-[16px] border border-line bg-graphite p-6 transition-colors hover:border-line-strong md:p-8">
-            <H className="text-h3 text-white">{c.name}</H>
+            <H className="text-h3 text-fg">{c.name}</H>
             <p className="mt-3 text-[16px] leading-relaxed text-body">{c.summary}</p>
             <p className="mt-auto flex flex-wrap gap-2 pt-6">
               {c.stack.map((s) => (
@@ -47,7 +47,7 @@ export function CaseCards({ headingLevel = "h3" }: { headingLevel?: "h2" | "h3" 
                 </span>
               ))}
             </p>
-            <span className="mt-6 flex items-center gap-1.5 text-[15px] font-medium text-signal">
+            <span className="mt-6 flex items-center gap-1.5 text-[15px] font-medium text-accent">
               Read the case
               <ArrowRight size={16} strokeWidth={1.5} aria-hidden className="transition-transform group-hover:translate-x-0.5" />
             </span>
@@ -72,7 +72,7 @@ export function ProofWork() {
           {quotes.map((t) => (
             <li key={t.name}>
               <Card className="p-6 md:p-8">
-                <blockquote className="text-[19px] leading-snug text-white">&ldquo;{t.quote}&rdquo;</blockquote>
+                <blockquote className="text-[19px] leading-snug text-fg">&ldquo;{t.quote}&rdquo;</blockquote>
                 <p className="mt-5 font-mono text-[12px] uppercase tracking-[0.12em] text-slate">
                   {t.name} · {t.role}, {t.company}
                 </p>
@@ -105,17 +105,17 @@ export function Founder() {
           <SectionHeader id="founder-title" eyebrow={h.eyebrow} title={h.h2} />
           <p className="mt-6 max-w-[680px] text-[17px] leading-relaxed text-body">{h.copy}</p>
           {/* TODO(arbaz): approve quote */}
-          <blockquote className="mt-8 max-w-[680px] border-s-2 border-signal ps-5 text-[22px] font-medium leading-snug tracking-[-0.015em] text-white md:text-[26px]">
+          <blockquote className="mt-8 max-w-[680px] border-s-2 border-accent ps-5 text-[22px] font-medium leading-snug tracking-[-0.015em] text-fg md:text-[26px]">
             &ldquo;{h.quote}&rdquo;
           </blockquote>
           <p className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-[15px]">
             <TextLink href="/work">
               {h.workLink} <span aria-hidden>→</span>
             </TextLink>
-            <a href={site.contact.linkedinFounder} target="_blank" rel="noopener" className="underline underline-offset-[3px] text-signal">
+            <a href={site.contact.linkedinFounder} target="_blank" rel="noopener" className="underline underline-offset-[3px] text-accent">
               LinkedIn (founder)
             </a>
-            <a href={site.contact.linkedinCompany} target="_blank" rel="noopener" className="underline underline-offset-[3px] text-signal">
+            <a href={site.contact.linkedinCompany} target="_blank" rel="noopener" className="underline underline-offset-[3px] text-accent">
               LinkedIn (company)
             </a>
           </p>
@@ -135,7 +135,7 @@ export function FaqList({ items, surface = "paper" }: { items: Faq[]; surface?: 
             <summary
               className={cx(
                 "flex min-h-14 cursor-pointer items-center justify-between gap-6 py-5 text-[17px] font-medium md:text-[18px]",
-                onPaper ? "text-ink" : "text-white",
+                onPaper ? "text-ink" : "text-fg",
               )}
             >
               <h3 className="font-medium">{f.q}</h3>
@@ -168,29 +168,29 @@ export function FaqSection({ items = globalFaq }: { items?: Faq[] }) {
 export function FinalCta({ title = home.final.h2, lead = home.final.lead }: { title?: string; lead?: string }) {
   const wa = whatsappUrl();
   return (
-    <section id="book" data-hide-sticky aria-labelledby="final-title" className="section-pad relative scroll-mt-20 border-t border-line bg-ink">
+    <section id="book" data-hide-sticky aria-labelledby="final-title" className="section-pad relative scroll-mt-20 border-t border-line bg-canvas">
       <span id="contact" className="absolute -top-20" aria-hidden />
       <div className="container-site">
         <div className="mx-auto max-w-[760px] text-center">
-          <h2 id="final-title" className="text-h2 text-white">{title}</h2>
+          <h2 id="final-title" className="text-h2 text-fg">{title}</h2>
           <p className="text-lead mx-auto mt-5 max-w-[620px] text-body">{lead}</p>
           <div className="mt-8 flex justify-center">
             <AuditButton location="final_cta">{cta.audit}</AuditButton>
           </div>
           <p className="mt-8 flex flex-wrap justify-center gap-x-3 gap-y-2 font-mono text-[12px] font-medium uppercase tracking-[0.12em] text-slate">
-            <ContactLink kind="email" href={`mailto:${site.contact.email}`} className="inline-flex min-h-11 items-center hover:text-white">
+            <ContactLink kind="email" href={`mailto:${site.contact.email}`} className="inline-flex min-h-11 items-center hover:text-fg">
               {site.contact.email}
             </ContactLink>
             {wa && (
               <>
                 <span aria-hidden className="inline-flex items-center">·</span>
-                <ContactLink kind="whatsapp" href={wa} className="inline-flex min-h-11 items-center hover:text-white">
+                <ContactLink kind="whatsapp" href={wa} className="inline-flex min-h-11 items-center hover:text-fg">
                   WhatsApp
                 </ContactLink>
               </>
             )}
             <span aria-hidden className="inline-flex items-center">·</span>
-            <a href={site.contact.linkedinCompany} target="_blank" rel="noopener" className="inline-flex min-h-11 items-center hover:text-white">
+            <a href={site.contact.linkedinCompany} target="_blank" rel="noopener" className="inline-flex min-h-11 items-center hover:text-fg">
               LinkedIn
             </a>
           </p>

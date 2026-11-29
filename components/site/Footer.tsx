@@ -3,18 +3,19 @@ import { agents } from "@/content/agents";
 import { footerCompany, site, whatsappUrl } from "@/content/site";
 import { Logo } from "./Logo";
 import { ContactLink } from "./ContactLink";
+import { ThemeSelect } from "./ThemeControls";
 
 export function Footer() {
   const wa = whatsappUrl();
   const year = new Date().getFullYear();
-  const linkCls = "inline-flex min-h-11 items-center text-[15px] text-body hover:text-white md:min-h-9";
+  const linkCls = "inline-flex min-h-11 items-center text-[15px] text-body hover:text-fg md:min-h-9";
 
   return (
-    <footer data-hide-sticky className="border-t border-line bg-ink">
+    <footer data-hide-sticky className="border-t border-line bg-canvas">
       <div className="container-site grid gap-12 py-16 md:grid-cols-12 md:py-20">
         <div className="md:col-span-4">
           <Logo height={22} />
-          <p className="mt-5 text-[15px] text-white">{site.masterLine}</p>
+          <p className="mt-5 text-[15px] text-fg">{site.masterLine}</p>
           {/* TODO(arbaz): confirm location line */}
           <p className="mt-2 text-[14px] text-slate">{site.locationLine}</p>
         </div>
@@ -72,8 +73,11 @@ export function Footer() {
       </div>
       <div className="container-site flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-line py-6 font-mono text-[12px] uppercase tracking-[0.12em] text-slate">
         <span>© {year} ARBYNEX</span>
-        <Link href="/privacy" className="inline-flex min-h-11 items-center hover:text-white">Privacy</Link>
-        <Link href="/terms" className="inline-flex min-h-11 items-center hover:text-white">Terms</Link>
+        <Link href="/privacy" className="inline-flex min-h-11 items-center hover:text-fg">Privacy</Link>
+        <Link href="/terms" className="inline-flex min-h-11 items-center hover:text-fg">Terms</Link>
+        <div className="w-full font-sans normal-case tracking-normal sm:ms-auto sm:w-auto">
+          <ThemeSelect />
+        </div>
       </div>
     </footer>
   );

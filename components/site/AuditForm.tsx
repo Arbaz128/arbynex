@@ -14,12 +14,12 @@ const initial: AuditState = { status: "idle" };
 const TURNSTILE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
 
 const field =
-  "mt-2 block w-full rounded-[10px] border bg-ink px-3.5 text-[16px] text-white placeholder:text-slate focus:outline-none focus:border-signal";
+  "mt-2 block w-full rounded-[10px] border bg-canvas px-3.5 text-[16px] text-fg placeholder:text-slate focus:outline-none focus:border-accent";
 
 function FieldError({ id, msg }: { id: string; msg?: string }) {
   if (!msg) return null;
   return (
-    <p id={id} className="mt-2 flex items-center gap-2 text-[14px] text-amber">
+    <p id={id} className="mt-2 flex items-center gap-2 text-[14px] text-warn">
       <TriangleExclamationPoint size={16} strokeWidth={1.75} aria-hidden />
       {msg}
     </p>
@@ -60,10 +60,10 @@ export function AuditForm({ type = "agent" }: { type?: "agent" | "saas" }) {
     return (
       <div>
         <div ref={successRef} tabIndex={-1} className="rounded-[16px] border border-agent-border bg-agent-fill p-6 outline-none md:p-8">
-          <p className="flex items-center gap-2 font-mono text-[12px] uppercase tracking-[0.12em] text-signal">
+          <p className="flex items-center gap-2 font-mono text-[12px] uppercase tracking-[0.12em] text-accent">
             <CircleCheck size={16} strokeWidth={1.75} aria-hidden /> Step 1 done
           </p>
-          <h2 className="text-h3 mt-3 text-white">Thanks{first ? `, ${first}` : ""}. Step 2: pick a time.</h2>
+          <h2 className="text-h3 mt-3 text-fg">Thanks{first ? `, ${first}` : ""}. Step 2: pick a time.</h2>
           <p className="mt-3 text-[16px] text-body">We&apos;ve sent a confirmation to {state.email}. Choose a 30-minute slot below, or reply to that email with anything you&apos;d like us to look at.</p>
         </div>
         <div className="mt-6">
@@ -95,7 +95,7 @@ export function AuditForm({ type = "agent" }: { type?: "agent" | "saas" }) {
       </div>
 
       {state.status === "error" && state.message && (
-        <p data-form-error tabIndex={-1} role="alert" className="flex items-start gap-2 rounded-[10px] border border-amber/50 p-3.5 text-[15px] text-amber outline-none">
+        <p data-form-error tabIndex={-1} role="alert" className="flex items-start gap-2 rounded-[10px] border border-warn/50 p-3.5 text-[15px] text-warn outline-none">
           <TriangleExclamationPoint size={18} strokeWidth={1.75} aria-hidden className="mt-0.5 shrink-0" />
           {state.message}
         </p>
@@ -103,22 +103,22 @@ export function AuditForm({ type = "agent" }: { type?: "agent" | "saas" }) {
 
       <div className="grid gap-6 sm:grid-cols-2">
         <div>
-          <label htmlFor="f-name" className="text-[15px] text-white">Name</label>
-          <input id="f-name" name="name" autoComplete="name" required defaultValue={str("name")} className={`${field} h-12 ${fe.name ? "border-amber" : "border-line"}`} {...inv("name")} />
+          <label htmlFor="f-name" className="text-[15px] text-fg">Name</label>
+          <input id="f-name" name="name" autoComplete="name" required defaultValue={str("name")} className={`${field} h-12 ${fe.name ? "border-warn" : "border-line"}`} {...inv("name")} />
           <FieldError id="err-name" msg={fe.name} />
         </div>
         <div>
-          <label htmlFor="f-email" className="text-[15px] text-white">Work email</label>
-          <input id="f-email" name="email" type="email" autoComplete="email" required defaultValue={str("email")} className={`${field} h-12 ${fe.email ? "border-amber" : "border-line"}`} {...inv("email")} />
+          <label htmlFor="f-email" className="text-[15px] text-fg">Work email</label>
+          <input id="f-email" name="email" type="email" autoComplete="email" required defaultValue={str("email")} className={`${field} h-12 ${fe.email ? "border-warn" : "border-line"}`} {...inv("email")} />
           <FieldError id="err-email" msg={fe.email} />
         </div>
         <div>
-          <label htmlFor="f-company" className="text-[15px] text-white">Company</label>
-          <input id="f-company" name="company" autoComplete="organization" required defaultValue={str("company")} className={`${field} h-12 ${fe.company ? "border-amber" : "border-line"}`} {...inv("company")} />
+          <label htmlFor="f-company" className="text-[15px] text-fg">Company</label>
+          <input id="f-company" name="company" autoComplete="organization" required defaultValue={str("company")} className={`${field} h-12 ${fe.company ? "border-warn" : "border-line"}`} {...inv("company")} />
           <FieldError id="err-company" msg={fe.company} />
         </div>
         <div>
-          <label htmlFor="f-website" className="text-[15px] text-white">
+          <label htmlFor="f-website" className="text-[15px] text-fg">
             Website <span className="text-slate">(optional)</span>
           </label>
           <input id="f-website" name="website" type="url" inputMode="url" autoComplete="url" placeholder="https://" defaultValue={str("website")} className={`${field} h-12 border-line`} />
@@ -126,16 +126,16 @@ export function AuditForm({ type = "agent" }: { type?: "agent" | "saas" }) {
       </div>
 
       <fieldset {...(fe.work ? { "aria-describedby": "err-work" } : {})}>
-        <legend className="text-[15px] text-white">{type === "saas" ? "What do you want to build?" : "Which work do you want off your team's plate?"}</legend>
+        <legend className="text-[15px] text-fg">{type === "saas" ? "What do you want to build?" : "Which work do you want off your team's plate?"}</legend>
         <div className="mt-3 grid gap-2 sm:grid-cols-2">
           {audit.work.map((w, i) => (
-            <label key={w.value} className="flex min-h-12 cursor-pointer items-center gap-3 rounded-[10px] border border-line bg-ink px-3.5 text-[15px] text-body has-[:checked]:border-signal has-[:checked]:text-white">
+            <label key={w.value} className="flex min-h-12 cursor-pointer items-center gap-3 rounded-[10px] border border-line bg-canvas px-3.5 text-[15px] text-body has-[:checked]:border-accent has-[:checked]:text-fg">
               <input
                 type="checkbox"
                 name="work"
                 value={w.value}
                 defaultChecked={sel("work", w.value) || (type === "saas" && w.value === "other" && !v.work)}
-                className="size-4 accent-[#2CE5A7]"
+                className="size-4 accent-accent"
                 {...(i === 0 && fe.work ? { "aria-invalid": true as const } : {})}
               />
               {w.label}
@@ -147,17 +147,17 @@ export function AuditForm({ type = "agent" }: { type?: "agent" | "saas" }) {
 
       <div className="grid gap-6 sm:grid-cols-2">
         <div>
-          <label id="f-volume-label" htmlFor="f-volume" className="text-[15px] text-white">Monthly volume</label>
+          <label id="f-volume-label" htmlFor="f-volume" className="text-[15px] text-fg">Monthly volume</label>
           <Select id="f-volume" name="volume" labelId="f-volume-label" options={audit.volumes} placeholder="Choose a range" defaultValue={str("volume")} />
         </div>
         <div>
-          <label htmlFor="f-tools" className="text-[15px] text-white">Tools you use</label>
+          <label htmlFor="f-tools" className="text-[15px] text-fg">Tools you use</label>
           <input id="f-tools" name="tools" placeholder="e.g. Shopify, HubSpot, WhatsApp" defaultValue={str("tools")} className={`${field} h-12 border-line`} />
         </div>
       </div>
 
       <div>
-        <label htmlFor="f-notes" className="text-[15px] text-white">
+        <label htmlFor="f-notes" className="text-[15px] text-fg">
           Anything else <span className="text-slate">(optional)</span>
         </label>
         <textarea id="f-notes" name="notes" rows={4} defaultValue={str("notes")} className={`${field} border-line py-3`} />

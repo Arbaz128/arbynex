@@ -28,7 +28,7 @@ type Keyed = LogRow & { key: number };
 const DOT: Record<LogState, string> = {
   done: "bg-signal",
   waiting: "bg-amber",
-  handoff: "bg-white",
+  handoff: "bg-fg",
 };
 
 function useReducedMotion() {
@@ -119,7 +119,7 @@ export function AgentLog({
         <div className={`flex items-center justify-between gap-3 border-b border-line ${compact ? "px-4 py-3" : "px-5 py-4 md:px-6"}`}>
           <span className="font-mono text-[12px] font-medium uppercase tracking-[0.13em] text-slate">{header}</span>
           {live && (
-            <span className="flex items-center gap-2 font-mono text-[12px] font-medium uppercase tracking-[0.13em] text-signal">
+            <span className="flex items-center gap-2 font-mono text-[12px] font-medium uppercase tracking-[0.13em] text-accent">
               <span className={`inline-block size-2 rounded-full bg-signal ${reduced ? "" : "live-pulse"}`} />
               Live
             </span>
@@ -139,12 +139,12 @@ export function AgentLog({
               <span className="min-w-[3.25rem] shrink-0 font-mono text-[13px] text-slate tabular">{r.time}</span>
               <span className={`relative top-[-1px] inline-block size-2 shrink-0 rounded-full ${DOT[r.state]}`} />
               <span className="min-w-0 flex-1 leading-snug">
-                <span className="font-medium text-white">{r.agent}</span>
+                <span className="font-medium text-fg">{r.agent}</span>
                 <span className="text-slate"> · </span>
-                <span className={r.state === "waiting" ? "text-amber" : "text-body"}>{r.action}</span>
+                <span className={r.state === "waiting" ? "text-warn" : "text-body"}>{r.action}</span>
               </span>
               {r.chip && !compact && (
-                <span className="hidden shrink-0 rounded-full border border-agent-border bg-agent-fill px-2 py-0.5 font-mono text-[11px] uppercase tracking-[0.08em] text-signal tabular sm:inline">
+                <span className="hidden shrink-0 rounded-full border border-agent-border bg-agent-fill px-2 py-0.5 font-mono text-[11px] uppercase tracking-[0.08em] text-accent tabular sm:inline">
                   {r.chip}
                 </span>
               )}

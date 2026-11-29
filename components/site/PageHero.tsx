@@ -34,7 +34,7 @@ export function PageHero({
         <div className={aside ? "xl:col-span-7" : "max-w-[820px]"}>
           <Eyebrow dot="signal">{eyebrow}</Eyebrow>
           {titleSlot ?? (
-            <h1 id="page-title" className="text-page mt-5 text-white">
+            <h1 id="page-title" className="text-page mt-5 text-fg">
               {title}
             </h1>
           )}
@@ -54,9 +54,9 @@ export function PageHero({
 
 export function CtaBand({ title, lead, location }: { title: string; lead?: string; location: string }) {
   return (
-    <section data-hide-sticky aria-labelledby="cta-band-title" className="section-pad border-t border-line bg-ink">
+    <section data-hide-sticky aria-labelledby="cta-band-title" className="section-pad border-t border-line bg-canvas">
       <div className="container-site text-center">
-        <h2 id="cta-band-title" className="text-h2 mx-auto max-w-[760px] text-white">
+        <h2 id="cta-band-title" className="text-h2 mx-auto max-w-[760px] text-fg">
           {title}
         </h2>
         {lead && <p className="text-lead mx-auto mt-5 max-w-[620px] text-body">{lead}</p>}

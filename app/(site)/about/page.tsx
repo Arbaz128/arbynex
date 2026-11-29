@@ -40,7 +40,7 @@ export default function AboutPage() {
           <div className="md:col-span-7">
             <Logo height={30} />
             <p className="text-label mt-3 text-slate">{site.category}</p>
-            <h1 id="page-title" className="text-page mt-10 text-white">Built properly. Run for you.</h1>
+            <h1 id="page-title" className="text-page mt-10 text-fg">Built properly. Run for you.</h1>
             <p className="text-lead mt-6 max-w-[620px] text-body">{home.founder.aboutLead}</p>
             {/* TODO(arbaz): confirm location line */}
             <p className="mt-6 font-mono text-[12px] uppercase tracking-[0.12em] text-slate">{site.locationLine}</p>
@@ -49,7 +49,7 @@ export default function AboutPage() {
             <div className="relative mx-auto aspect-[4/5] max-w-[380px] overflow-hidden rounded-[16px] border border-line bg-graphite">
               <Image src={site.founder.photo} alt="Muhammad Arbaz, founder of ARBYNEX" fill priority sizes="(min-width: 768px) 380px, 100vw" className="object-cover" />
             </div>
-            <p className="mt-4 text-center text-[15px] text-white">
+            <p className="mt-4 text-center text-[15px] text-fg">
               {site.founder.name} <span className="text-slate">· Founder</span>
             </p>
           </div>
@@ -59,18 +59,18 @@ export default function AboutPage() {
       <Section surface="graphite" labelledBy="story-title">
         <div className="mx-auto max-w-[760px]">
           <Eyebrow surface="graphite">The story</Eyebrow>
-          <h2 id="story-title" className="text-h2 mt-4 text-white">From production software to production agents.</h2>
+          <h2 id="story-title" className="text-h2 mt-4 text-fg">From production software to production agents.</h2>
           <div className="mt-6 grid gap-5 text-[17px] leading-relaxed text-body">
             <p>For three years I&apos;ve shipped software for US clients where mistakes cost money: messaging automation on the Meta Graph API, Stripe billing, and a hosting platform that takes a customer from payment to a live Windows server in 2–5 minutes with no human involved.</p>
             <p>That work taught one lesson: the demo is the easy part. What matters is what happens at 2 AM, when a webhook retries, an input is strange or a customer is upset. Systems need rules, logs, approvals and someone watching.</p>
             <p>ARBYNEX applies that discipline to AI agents. We build them around your workflows, run them in your accounts and improve them every month. You&apos;ll work with me directly.</p>
           </div>
-          <blockquote className="mt-10 border-s-2 border-signal ps-5 text-[24px] font-medium leading-snug tracking-[-0.015em] text-white">
+          <blockquote className="mt-10 border-s-2 border-accent ps-5 text-[24px] font-medium leading-snug tracking-[-0.015em] text-fg">
             &ldquo;{home.founder.quote}&rdquo;
           </blockquote>
           <p className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-[15px]">
-            <a href={site.contact.linkedinFounder} target="_blank" rel="noopener" className="text-signal underline underline-offset-[3px]">LinkedIn (founder)</a>
-            <a href={site.contact.linkedinCompany} target="_blank" rel="noopener" className="text-signal underline underline-offset-[3px]">LinkedIn (company)</a>
+            <a href={site.contact.linkedinFounder} target="_blank" rel="noopener" className="text-accent underline underline-offset-[3px]">LinkedIn (founder)</a>
+            <a href={site.contact.linkedinCompany} target="_blank" rel="noopener" className="text-accent underline underline-offset-[3px]">LinkedIn (company)</a>
           </p>
         </div>
       </Section>
@@ -81,8 +81,8 @@ export default function AboutPage() {
           {principles.map((p) => (
             <li key={p.n}>
               <Card className="h-full p-6">
-                <p className="font-mono text-[13px] text-signal tabular">{p.n}</p>
-                <h3 className="mt-3 text-[19px] font-semibold tracking-[-0.02em] text-white">{p.title}</h3>
+                <p className="font-mono text-[13px] text-accent tabular">{p.n}</p>
+                <h3 className="mt-3 text-[19px] font-semibold tracking-[-0.02em] text-fg">{p.title}</h3>
                 <p className="mt-2 text-[15px] leading-relaxed text-body">{p.text}</p>
               </Card>
             </li>

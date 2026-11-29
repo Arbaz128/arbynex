@@ -9,14 +9,14 @@ export function FlowDiagram({ nodes, label }: { nodes: CaseNode[]; label: string
           <li key={n.label} className="flex flex-col items-center md:flex-1 md:flex-row">
             <div
               className={`w-full rounded-[12px] border px-4 py-3 text-center ${
-                i === nodes.length - 1 ? "border-agent-border bg-agent-fill" : "border-line bg-ink"
+                i === nodes.length - 1 ? "border-agent-border bg-agent-fill" : "border-line bg-canvas"
               }`}
             >
-              <span className="block text-[15px] font-medium text-white">{n.label}</span>
+              <span className="block text-[15px] font-medium text-fg">{n.label}</span>
               {n.sub && <span className="mt-0.5 block font-mono text-[11px] uppercase tracking-[0.1em] text-slate">{n.sub}</span>}
             </div>
             {i < nodes.length - 1 && (
-              <svg aria-hidden viewBox="0 0 24 24" className="my-1 size-6 shrink-0 rotate-90 text-signal md:mx-1 md:my-0 md:rotate-0">
+              <svg aria-hidden viewBox="0 0 24 24" className="my-1 size-6 shrink-0 rotate-90 text-accent md:mx-1 md:my-0 md:rotate-0">
                 <path d="M4 12h14m-5-5 5 5-5 5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             )}

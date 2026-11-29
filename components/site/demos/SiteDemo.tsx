@@ -91,7 +91,7 @@ export function SiteDemo() {
               placeholder={c.urlPlaceholder}
               aria-invalid={Boolean(error)}
               aria-describedby={error ? "try-error" : undefined}
-              className="min-h-12 w-full rounded-[10px] border border-line bg-graphite ps-11 pe-4 text-[16px] text-white placeholder:text-slate focus:border-signal focus:outline-none"
+              className="min-h-12 w-full rounded-[10px] border border-line bg-graphite ps-11 pe-4 text-[16px] text-fg placeholder:text-slate focus:border-accent focus:outline-none"
             />
           </div>
           <button
@@ -104,7 +104,7 @@ export function SiteDemo() {
         </div>
         <p role="status" className="mt-3 min-h-6 text-[14px]">
           {error ? (
-            <span id="try-error" className="text-amber">
+            <span id="try-error" className="text-warn">
               {c.errors[error]}
             </span>
           ) : (
@@ -120,24 +120,24 @@ export function SiteDemo() {
       <div className="lg:col-span-7">
         <div className="flex h-[520px] flex-col overflow-hidden rounded-[16px] border border-line bg-graphite">
           <div className="border-b border-line px-5 py-3">
-            <p className="text-[15px] font-semibold text-white">{site.ctx.name}</p>
+            <p className="text-[15px] font-semibold text-fg">{site.ctx.name}</p>
             <p className="font-mono text-[12px] text-slate">{c.readyNote(site.ctx.host)}</p>
           </div>
-          <div ref={scrollRef} className="scroll-thin flex-1 space-y-3 overflow-y-auto bg-ink px-4 py-4" aria-live="polite">
+          <div ref={scrollRef} className="scroll-thin flex-1 space-y-3 overflow-y-auto bg-canvas px-4 py-4" aria-live="polite">
             {bubbles.map((b) => (
               <Bubble key={b.id} role={b.role} text={b.text} />
             ))}
             {busy && <Typing />}
-            {offline && <p className="text-[14px] text-amber">{c.offline}</p>}
+            {offline && <p className="text-[14px] text-warn">{c.offline}</p>}
           </div>
           {bubbles.length === 0 && !busy && (
-            <div className="flex flex-wrap gap-2 bg-ink px-4 pb-3">
+            <div className="flex flex-wrap gap-2 bg-canvas px-4 pb-3">
               {c.suggestions.map((s) => (
                 <button
                   key={s}
                   type="button"
                   onClick={() => submit(undefined, s)}
-                  className="cursor-pointer rounded-full border border-line px-3 py-1.5 text-[13px] text-body hover:border-line-strong hover:text-white"
+                  className="cursor-pointer rounded-full border border-line px-3 py-1.5 text-[13px] text-body hover:border-line-strong hover:text-fg"
                 >
                   {s}
                 </button>
@@ -155,7 +155,7 @@ export function SiteDemo() {
               maxLength={400}
               placeholder={c.placeholder}
               disabled={offline || atLimit}
-              className="min-h-11 flex-1 rounded-[10px] border border-line bg-ink px-4 text-[15px] text-white placeholder:text-slate focus:border-signal focus:outline-none disabled:opacity-50"
+              className="min-h-11 flex-1 rounded-[10px] border border-line bg-canvas px-4 text-[15px] text-fg placeholder:text-slate focus:border-accent focus:outline-none disabled:opacity-50"
             />
             <button
               type="submit"
@@ -170,11 +170,11 @@ export function SiteDemo() {
         <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.12em] text-slate">{c.label}</p>
       </div>
       <div className="lg:col-span-5">
-        <h3 className="text-h3 text-white">{c.afterTitle}</h3>
+        <h3 className="text-h3 text-fg">{c.afterTitle}</h3>
         <p className="mt-4 text-[16px] leading-relaxed text-body">{c.afterLead}</p>
         <div className="mt-8 flex flex-wrap items-center gap-4">
           <AuditButton location="demo_site">{c.cta}</AuditButton>
-          <button type="button" onClick={restart} className="inline-flex min-h-11 cursor-pointer items-center gap-2 text-[15px] text-body hover:text-white">
+          <button type="button" onClick={restart} className="inline-flex min-h-11 cursor-pointer items-center gap-2 text-[15px] text-body hover:text-fg">
             <RotateCcw size={16} strokeWidth={1.5} aria-hidden />
             {c.restart}
           </button>
