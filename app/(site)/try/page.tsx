@@ -4,13 +4,10 @@ import { SiteDemo } from "@/components/site/demos/SiteDemo";
 import { Eyebrow } from "@/components/site/ui";
 import { JsonLd } from "@/components/site/JsonLd";
 import { breadcrumbSchema, graph } from "@/lib/schema";
+import { seo } from "@/content/seo";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Try an AI agent trained on your website",
-  description:
-    "Enter your website and chat with a demo AI agent that answers from your own pages, in about 20 seconds. Then get the real one built on your data in 72 hours.",
-  alternates: { canonical: "/try" },
-};
+export const metadata: Metadata = pageMeta(seo.try);
 
 export default function TryPage() {
   return (

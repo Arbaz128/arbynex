@@ -2,6 +2,8 @@
 // demo on /home-services and the "your website" demo on /try.
 // The plumbing business is a fictional example and is always labelled as one.
 
+import { getPlan, usd } from "./pricing";
+
 export const exampleBusiness = {
   name: "Northside Plumbing & Heating",
   short: "Northside Plumbing",
@@ -66,6 +68,37 @@ export const homeServices = {
     "Every message is logged where you can read it.",
   ],
   works: "Works with your business number, Google Calendar or Jobber-style scheduling tools, and SMS. Your exact setup is confirmed in the free audit.",
+  faqTitle: "Missed-call text-back, answered",
+  faq: [
+    {
+      q: "What is missed-call text-back?",
+      a: "When a call to your business goes unanswered, the caller gets a text from your business within seconds. An AI agent then asks what they need, how urgent it is and where they are, and books the visit into your calendar, so the customer doesn't call the next company.",
+    },
+    {
+      q: "Does it work with my existing business number?",
+      a: "Yes. Customers keep calling the number they already know. How the texts are sent depends on your phone provider, and we confirm the exact setup in the free audit.",
+    },
+    {
+      q: "What if it's an emergency, like a gas smell or flooding?",
+      a: "The agent gives the caller basic safety instructions first and alerts you straight away. It never tries to handle an emergency on its own.",
+    },
+    {
+      q: "Will it quote prices to my customers?",
+      a: "Only prices you have approved. If a customer asks for anything else, the agent says you'll confirm it and hands the conversation to you.",
+    },
+    {
+      q: "Which calendars and tools does it work with?",
+      a: "Google Calendar, Jobber-style scheduling tools and SMS. We confirm your exact tools in the free audit.",
+    },
+    {
+      q: "How quickly can it be running?",
+      a: "After a free 30-minute audit, we show you a working version on your real services and calendar within 72 hours.",
+    },
+    {
+      q: "What does it cost?",
+      a: `It runs as a Single Agent: ${usd(getPlan("single").setup)} setup and ${usd(getPlan("single").monthly ?? 0)}/month for hosting, monitoring and improvements. SMS and model usage are billed at cost to your own accounts. Monthly, cancel anytime.`,
+    },
+  ],
   ctaTitle: "Want this on your business number?",
   ctaLead: "Book a free 30-minute audit. We'll set it up on your real services and calendar and show you a working version within 72 hours.",
 };

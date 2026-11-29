@@ -1,12 +1,10 @@
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/site/LegalPage";
 import { site } from "@/content/site";
+import { seo } from "@/content/seo";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Terms",
-  description: "Terms for using arbynex.com, the site agent and the savings calculator.",
-  alternates: { canonical: "/terms" },
-};
+export const metadata: Metadata = pageMeta(seo.terms);
 
 // TODO(arbaz): have this reviewed
 export default function TermsPage() {

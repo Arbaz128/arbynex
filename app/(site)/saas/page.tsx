@@ -7,13 +7,10 @@ import { AuditButton } from "@/components/site/AuditButton";
 import { Card, Section, SectionHeader } from "@/components/site/ui";
 import { JsonLd } from "@/components/site/JsonLd";
 import { breadcrumbSchema, graph } from "@/lib/schema";
+import { seo } from "@/content/seo";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Custom SaaS and MVP builds",
-  description:
-    "SaaS platforms and MVPs built end to end: billing, multi-tenant apps, automation backends and integrations. Fixed quote, weekly demos. From $10,000.",
-  alternates: { canonical: "/saas" },
-};
+export const metadata: Metadata = pageMeta(seo.saas);
 
 const build = [
   { title: "SaaS platforms", text: "Multi-tenant apps with accounts, roles, billing and an admin you can run the business from." },

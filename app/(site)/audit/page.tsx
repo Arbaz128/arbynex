@@ -5,13 +5,10 @@ import { AuditForm } from "@/components/site/AuditForm";
 import { Card, Eyebrow } from "@/components/site/ui";
 import { JsonLd } from "@/components/site/JsonLd";
 import { breadcrumbSchema, graph } from "@/lib/schema";
+import { seo } from "@/content/seo";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Free AI audit",
-  description:
-    "Book a free 30-minute AI audit. We find the workflows where an agent pays for itself fastest, then build a working demo on your data within 72 hours.",
-  alternates: { canonical: "/audit" },
-};
+export const metadata: Metadata = pageMeta(seo.audit);
 
 export default async function AuditPage({ searchParams }: PageProps<"/audit">) {
   const sp = await searchParams;

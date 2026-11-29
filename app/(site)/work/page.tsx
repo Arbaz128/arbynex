@@ -5,13 +5,10 @@ import { CtaBand, PageHero } from "@/components/site/PageHero";
 import { Section } from "@/components/site/ui";
 import { JsonLd } from "@/components/site/JsonLd";
 import { breadcrumbSchema, graph } from "@/lib/schema";
+import { seo } from "@/content/seo";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Work",
-  description:
-    "Production software ARBYNEX has shipped: a zero-touch hosting platform, Floww messaging automation on the Meta Graph API, DokanOS retail POS and Toolrift.",
-  alternates: { canonical: "/work" },
-};
+export const metadata: Metadata = pageMeta(seo.work);
 
 export default function WorkPage() {
   return (

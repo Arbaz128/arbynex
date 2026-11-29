@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowUpRight, Check } from "lucide-react";
-import { cases, getCase } from "@/content/cases";
+import { caseDescription, cases, getCase } from "@/content/cases";
+import { pageMeta } from "@/lib/seo";
 import { FlowDiagram } from "@/components/site/FlowDiagram";
 import { CtaBand } from "@/components/site/PageHero";
 import { Eyebrow, Section } from "@/components/site/ui";
 import { JsonLd } from "@/components/site/JsonLd";
-import { breadcrumbSchema, graph } from "@/lib/schema";
+import { breadcrumbSchema, caseStudySchema, graph } from "@/lib/schema";
 
 export const dynamicParams = false;
 
@@ -19,7 +20,7 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
   const { slug } = await params;
   const c = getCase(slug);
   if (!c) return {};
-  return { title: `${c.name} case study`, description: c.summary, alternates: { canonical: `/work/${c.slug}` } };
+  return pageMeta({ title: `${c.name} case study`, description: caseDescription(c), path: `/work/${c.slug}` });
 }
 
 export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
@@ -32,6 +33,7 @@ export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
     <>
       <JsonLd
         data={graph(
+          caseStudySchema(c),
           breadcrumbSchema([
             { name: "Work", path: "/work" },
             { name: c.name, path: `/work/${c.slug}` },

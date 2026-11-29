@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { home } from "@/content/home";
 import { homeFaq } from "@/content/faq";
-import { site } from "@/content/site";
 import { homeServicesScene } from "@/content/scenes";
 import { Hero, ProofStrip } from "@/components/site/home/Hero";
 import { AgentsGrid, HowItWorks } from "@/components/site/home/Sections";
@@ -12,14 +11,10 @@ import { SceneVideo } from "@/components/site/SceneVideo";
 import { Section, SectionHeader, TextLink } from "@/components/site/ui";
 import { JsonLd } from "@/components/site/JsonLd";
 import { faqSchema, graph } from "@/lib/schema";
+import { seo } from "@/content/seo";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: { absolute: "ARBYNEX: AI agents, built and run for you" },
-  description:
-    "AI Agents as a Service: support, operations, sales and voice agents built, run and improved for you every month. Free demo on your data in 72 hours.",
-  alternates: { canonical: "/" },
-  openGraph: { url: site.url, title: "ARBYNEX: AI agents, built and run for you" },
-};
+export const metadata: Metadata = pageMeta(seo.home);
 
 // Order: what it is → see it work → what you get → how it works (and why it's
 // safe) → who it's for → price → who you'll work with → questions → book.

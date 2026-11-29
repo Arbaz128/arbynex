@@ -30,6 +30,8 @@ export type Agent = {
   pricing: "single" | "custom";
   faq: Faq[];
   related: [string, string];
+  /** Search title, without the brand suffix. */
+  seoTitle: string;
   metaDescription: string;
 };
 
@@ -100,6 +102,7 @@ export const agents: Agent[] = [
       { q: "What if it gets something wrong?", a: "Sensitive actions need approval, every reply is logged, and we review the logs every month." },
     ],
     related: ["sales-lead-agent", "voice-agent"],
+    seoTitle: "AI customer support agent for chat, WhatsApp and email",
     metaDescription: "A customer support agent that resolves order, return and booking questions on chat, WhatsApp, Instagram and email, 24/7, and hands off with full context.",
   },
   {
@@ -162,6 +165,7 @@ export const agents: Agent[] = [
       { q: "How do we check its work?", a: "Every record links to its source, and anything uncertain waits for approval." },
     ],
     related: ["data-reporting-agent", "custom-agents"],
+    seoTitle: "AI operations agent for invoices, POs and data entry",
     metaDescription: "An operations agent that reads invoices, POs and forms, enters the data into your accounting, CRM or ERP, and flags mismatches for approval.",
   },
   {
@@ -233,6 +237,7 @@ export const agents: Agent[] = [
       { q: "Where do the leads go?", a: "Into your CRM, with the full conversation attached." },
     ],
     related: ["voice-agent", "customer-support-agent"],
+    seoTitle: "AI sales and lead agent that replies in seconds",
     metaDescription: "A sales and lead agent that replies to every inquiry in seconds, qualifies with your questions, books calls and follows up. Never let a lead go cold.",
   },
   {
@@ -300,6 +305,7 @@ export const agents: Agent[] = [
       { q: "What languages can it speak?", a: "Several. We test each language before launch." },
     ],
     related: ["sales-lead-agent", "customer-support-agent"],
+    seoTitle: "AI voice agent and phone receptionist, 24/7",
     metaDescription: "A voice agent that answers every call in seconds, books and reschedules appointments, takes messages and transfers urgent calls. Day, night and weekends.",
   },
   {
@@ -362,6 +368,7 @@ export const agents: Agent[] = [
       { q: "How accurate is it?", a: "It only reports numbers it can trace to a source, and we check its queries during setup." },
     ],
     related: ["operations-agent", "custom-agents"],
+    seoTitle: "AI reporting agent for daily reports and data questions",
     metaDescription: "A data and reporting agent that sends the daily and weekly reports your team reads and answers questions about your data in plain English.",
   },
   {
@@ -421,6 +428,7 @@ export const agents: Agent[] = [
       { q: "Do you build on a specific model?", a: "We pick the model per task and can switch providers." },
     ],
     related: ["operations-agent", "data-reporting-agent"],
+    seoTitle: "Custom AI agents and AI integration",
     metaDescription: "Custom multi-step AI agents across your internal tools and APIs, and AI built into the software you already run. Engineered like production software.",
   },
 ];

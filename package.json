@@ -11,7 +11,8 @@
     "check:copy": "node scripts/check-copy.mjs",
     "test": "node --experimental-strip-types --no-warnings --test tests/unit/savings.test.ts",
     "test:e2e": "playwright test",
-    "lighthouse": "lhci autorun"
+    "lighthouse": "lhci autorun",
+    "indexnow": "node scripts/indexnow.mjs"
   },
   "dependencies": {
     "@ai-sdk/anthropic": "^4.0.111",
