@@ -10,6 +10,8 @@ import { AgentIcon } from "@/components/site/AgentIcon";
 import { AgentLog } from "@/components/site/AgentLog";
 import { AgentExample } from "@/components/site/AgentExample";
 import { AgentPageView } from "@/components/site/AgentPageView";
+import { SceneVideo } from "@/components/site/SceneVideo";
+import { agentScenes } from "@/content/scenes";
 import { CtaBand, PageHero } from "@/components/site/PageHero";
 import { FaqList } from "@/components/site/home/Sections2";
 import { Card, Eyebrow, Section, SectionHeader, TextLink } from "@/components/site/ui";
@@ -40,6 +42,7 @@ export default async function AgentPage({ params }: PageProps<"/agents/[slug]">)
   if (!a) notFound();
   const related = a.related.map((s) => getAgent(s)).filter((x): x is Agent => Boolean(x));
   const pool = rowsForAgent(a.shortName);
+  const scene = agentScenes[a.slug];
 
   return (
     <>
@@ -102,6 +105,11 @@ export default async function AgentPage({ params }: PageProps<"/agents/[slug]">)
 
       <Section labelledBy="handles-title">
         <SectionHeader id="handles-title" eyebrow="What it handles" title={`What the ${a.name} handles`} />
+        {scene && (
+          <div className="mt-12 max-w-[960px]">
+            <SceneVideo scene={scene} />
+          </div>
+        )}
         <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {a.handles.map((h) => (
             <li key={h}>
