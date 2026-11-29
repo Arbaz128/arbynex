@@ -9,6 +9,8 @@ import { IndustryTabs } from "@/components/site/home/IndustryTabs";
 import { LazyCalculator, LazyLiveAgent } from "@/components/site/LazyIslands";
 import { Section, SectionHeader, TextLink } from "@/components/site/ui";
 import { JsonLd } from "@/components/site/JsonLd";
+import { SceneVideo } from "@/components/site/SceneVideo";
+import { homeServicesScene } from "@/content/scenes";
 import { faqSchema, graph } from "@/lib/schema";
 
 export const metadata: Metadata = {
@@ -43,6 +45,9 @@ export default function HomePage() {
 
       <Section labelledBy="industries-title">
         <SectionHeader id="industries-title" eyebrow={home.industries.eyebrow} title={home.industries.h2} />
+        <div className="mt-12 max-w-[960px]">
+          <SceneVideo scene={homeServicesScene} />
+        </div>
         <IndustryTabs />
       </Section>
 
