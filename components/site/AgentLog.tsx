@@ -19,6 +19,8 @@ type Props = {
   maxRows?: number;
   className?: string;
   compact?: boolean;
+  /** Hide the LIVE badge (e.g. scripted demo mode). */
+  showLive?: boolean;
 };
 
 type Keyed = LogRow & { key: number };
@@ -52,6 +54,7 @@ export function AgentLog({
   maxRows = 6,
   className = "",
   compact = false,
+  showLive = true,
 }: Props) {
   const seed = (initialRows ?? rows).slice(0, maxRows);
   const [visible, setVisible] = useState<Keyed[]>(() => seed.map((r, i) => ({ ...r, key: i })));
@@ -106,7 +109,7 @@ export function AgentLog({
   const shown: Keyed[] =
     mode === "feed" ? rows.slice(-maxRows).map((r, i, arr) => ({ ...r, key: rows.length - arr.length + i })) : visible;
 
-  const live = mode === "live" || mode === "feed";
+  const live = showLive && (mode === "live" || mode === "feed");
   const header = agentsLive ? `${title} · ${agentsLive} ${agentsLive === 1 ? "agent" : "agents"} live` : title;
 
   return (
@@ -133,7 +136,7 @@ export function AgentLog({
                 animated || mode === "feed" ? "row-in" : ""
               }`}
             >
-              <span className="w-[3.25rem] shrink-0 font-mono text-[13px] text-slate tabular">{r.time}</span>
+              <span className="min-w-[3.25rem] shrink-0 font-mono text-[13px] text-slate tabular">{r.time}</span>
               <span className={`relative top-[-1px] inline-block size-2 shrink-0 rounded-full ${DOT[r.state]}`} />
               <span className="min-w-0 flex-1 leading-snug">
                 <span className="font-medium text-white">{r.agent}</span>

@@ -44,7 +44,9 @@
   --font-display: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
 }
 
-/* ───────────────────────── Base ───────────────────────── */
+/* ───────────────────────── Base ─────────────────────────
+   Inside @layer base so Tailwind utilities (outline-none, cursor-*) can override. */
+@layer base {
 html {
   background: var(--color-ink);
   color-scheme: dark;
@@ -76,11 +78,41 @@ body {
   outline-color: var(--color-signal-deep);
 }
 
+/* Tailwind v4 dropped the pointer cursor on buttons: restore it for everything clickable. */
+a[href],
+button:not(:disabled),
+[role="button"],
+[role="tab"],
+summary,
+select,
+label:has(input[type="checkbox"]),
+label:has(input[type="radio"]),
+input[type="checkbox"],
+input[type="radio"],
+input[type="range"],
+input[type="submit"] {
+  cursor: pointer;
+}
+button:disabled,
+input:disabled,
+select:disabled,
+textarea:disabled {
+  cursor: not-allowed;
+}
+}
+
 /* ───────────────────────── Type scale ───────────────────────── */
 @utility text-display {
   font-size: clamp(44px, 1.6rem + 4.2vw, 84px);
   line-height: 1.02;
   letter-spacing: -0.035em;
+  font-weight: 600;
+  text-wrap: balance;
+}
+@utility text-page {
+  font-size: clamp(40px, 1.4rem + 3.2vw, 68px);
+  line-height: 1.04;
+  letter-spacing: -0.032em;
   font-weight: 600;
   text-wrap: balance;
 }
@@ -267,6 +299,15 @@ body {
   ::view-transition-new(*) {
     animation: none !important;
   }
+}
+
+/* Agent side sheet: slides in from the right. */
+@keyframes sheet-in {
+  from { transform: translateX(24px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+.agent-sheet[open] {
+  animation: sheet-in 240ms var(--ease-brand) both;
 }
 
 /* Native disclosure marker off (we draw our own). */

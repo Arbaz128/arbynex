@@ -30,11 +30,11 @@ export function PageHero({
   return (
     <section data-hero aria-labelledby="page-title" className="relative overflow-hidden pb-16 pt-10 md:pb-20 md:pt-16">
       <div aria-hidden className="dot-grid pointer-events-none absolute inset-0" />
-      <div className={`container-site relative grid items-center gap-12 ${aside ? "lg:grid-cols-12 lg:gap-10" : ""}`}>
-        <div className={aside ? "lg:col-span-7" : "max-w-[820px]"}>
+      <div className={`container-site relative grid items-center gap-12 ${aside ? "xl:grid-cols-12 xl:gap-12" : ""}`}>
+        <div className={aside ? "xl:col-span-7" : "max-w-[820px]"}>
           <Eyebrow dot="signal">{eyebrow}</Eyebrow>
           {titleSlot ?? (
-            <h1 id="page-title" className="text-display mt-5 text-white">
+            <h1 id="page-title" className="text-page mt-5 text-white">
               {title}
             </h1>
           )}
@@ -46,7 +46,7 @@ export function PageHero({
             {showTalk && <TalkToAgentButton />}
           </div>
         </div>
-        {aside && <div className="lg:col-span-5">{aside}</div>}
+        {aside && <div className="w-full max-w-[640px] xl:col-span-5 xl:max-w-none">{aside}</div>}
       </div>
     </section>
   );

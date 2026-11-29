@@ -7,6 +7,7 @@ import { submitAudit, type AuditState } from "@/app/(site)/audit/actions";
 import { audit } from "@/content/audit";
 import { readFirstTouch, track, type FirstTouch } from "@/lib/analytics";
 import { CalEmbed } from "./CalEmbed";
+import { Select } from "./Select";
 import { buttonClass } from "./ui";
 
 const initial: AuditState = { status: "idle" };
@@ -146,13 +147,8 @@ export function AuditForm({ type = "agent" }: { type?: "agent" | "saas" }) {
 
       <div className="grid gap-6 sm:grid-cols-2">
         <div>
-          <label htmlFor="f-volume" className="text-[15px] text-white">Monthly volume</label>
-          <select id="f-volume" name="volume" defaultValue={str("volume")} className={`${field} h-12 border-line`}>
-            <option value="">Choose a range</option>
-            {audit.volumes.map((o) => (
-              <option key={o} value={o}>{o}</option>
-            ))}
-          </select>
+          <label id="f-volume-label" htmlFor="f-volume" className="text-[15px] text-white">Monthly volume</label>
+          <Select id="f-volume" name="volume" labelId="f-volume-label" options={audit.volumes} placeholder="Choose a range" defaultValue={str("volume")} />
         </div>
         <div>
           <label htmlFor="f-tools" className="text-[15px] text-white">Tools you use</label>

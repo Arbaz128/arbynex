@@ -32,7 +32,7 @@ There is no `brand-kit/` folder next to the brief; the same logo files live in `
 - All public landing components (`components/Hero.tsx`, `Services`, `AiAutomation`, `TechStack`, `Work`, `Industries`, `Process`, `WhyUs`, `Faq`, `Cta`, `Footer`, `Navbar`, `Marquee`, `Particles`, `CursorGlow`, `Reveal`, `LeadForm`, `ChatWidget`).
 - `lib/seo-data.ts`, static `public/llms.txt` (becomes a route handler from content files), old palette and fonts in `globals.css`.
 - Old copy contains claims the new brief forbids or changes (prices from $150, "pay after demo", Saudi/EU/PK area served, Urdu). All replaced by `src/content/*`.
-- Contact email changes from a personal Gmail to `hello@arbynex.com`.
+- Contact email changes from a personal Gmail to `arbaz@arbynex.com`.
 
 ## Path decision
 

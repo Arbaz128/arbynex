@@ -18,7 +18,7 @@ export function WhyNow() {
   return (
     <Section labelledBy="why-now-title">
       <SectionHeader id="why-now-title" eyebrow={h.eyebrow} title={h.h2} lead={h.lead} />
-      <ul className="mt-14 grid gap-4 md:grid-cols-3">
+      <ul className="mt-14 grid gap-4 lg:grid-cols-3">
         {s.map((stat) => (
           <li key={stat.sourceUrl} className="reveal">
             <Card className="flex h-full flex-col p-6 md:p-8">
@@ -74,9 +74,9 @@ export function AgentsGrid({ headingLevel = "h2" }: { headingLevel?: "h2" | "h1"
                 ))}
               </ul>
               <div className="mt-auto pt-6">
-                <p className="rounded-[10px] border border-line bg-ink px-3 py-2 font-mono text-[12px] text-slate">
-                  <span className="me-2 inline-block size-1.5 rounded-full bg-signal align-middle" aria-hidden />
-                  <span className="type-line max-w-full tabular">{a.sampleLog}</span>
+                <p className="flex items-center gap-2 rounded-[10px] border border-line bg-ink px-3 py-2 font-mono text-[12px] text-slate">
+                  <span className="inline-block size-1.5 shrink-0 rounded-full bg-signal" aria-hidden />
+                  <span className="type-line min-w-0 max-w-full truncate tabular">{a.sampleLog}</span>
                 </p>
                 <span className="mt-4 flex items-center gap-1.5 text-[15px] font-medium text-signal">
                   {h.cardLink}
@@ -102,7 +102,7 @@ export function AsAService() {
   return (
     <Section surface="paper" labelledBy="service-title">
       <SectionHeader id="service-title" eyebrow={h.eyebrow} title={h.h2} surface="paper" />
-      <ol className="mt-14 grid gap-4 md:grid-cols-3">
+      <ol className="mt-14 grid gap-4 lg:grid-cols-3">
         {h.columns.map((c) => (
           <li key={c.n} className="reveal">
             <Card surface="paper" className="flex h-full flex-col p-6 md:p-8">

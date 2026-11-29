@@ -12,8 +12,8 @@ export function Hero() {
   return (
     <section data-hero aria-labelledby="hero-title" className="relative overflow-hidden pb-16 pt-10 md:pb-24 md:pt-16 lg:pb-28 lg:pt-20">
       <div aria-hidden className="dot-grid pointer-events-none absolute inset-0" />
-      <div className="container-site relative grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
-        <div className="lg:col-span-7">
+      <div className="container-site relative grid items-center gap-12 xl:grid-cols-12 xl:gap-12">
+        <div className="xl:col-span-7">
           <Eyebrow dot="signal" as="p">{h.eyebrow}</Eyebrow>
           <h1 id="hero-title" className="text-display mt-5 max-w-[12ch] text-white">
             {h.h1}
@@ -32,7 +32,7 @@ export function Hero() {
             ))}
           </ul>
         </div>
-        <div className="lg:col-span-5">
+        <div className="w-full max-w-[640px] xl:col-span-5 xl:max-w-none">
           <AgentLog
             mode="live"
             title="Agent log"
@@ -51,16 +51,16 @@ export function Hero() {
 export function ProofStrip() {
   return (
     <section aria-label="Track record" className="border-y border-line bg-ink">
-      <ul className="container-site scroll-thin flex snap-x snap-mandatory overflow-x-auto py-5 lg:grid lg:grid-cols-5 lg:overflow-visible">
+      <ul className="container-site scroll-thin flex snap-x snap-mandatory overflow-x-auto xl:grid xl:grid-cols-5 xl:overflow-visible">
         {home.proof.map((p, i) => (
           <li
             key={p}
-            className={`flex shrink-0 snap-start items-center gap-2.5 px-5 font-mono text-[12px] font-medium uppercase leading-relaxed tracking-[0.12em] text-slate first:ps-0 lg:shrink lg:px-5 ${
-              i > 0 ? "border-s border-line" : ""
+            className={`flex shrink-0 snap-start items-start gap-2.5 whitespace-nowrap py-5 pe-6 font-mono text-[12px] font-medium uppercase leading-[1.7] tracking-[0.1em] text-slate xl:min-w-0 xl:whitespace-normal xl:py-6 xl:pe-5 ${
+              i > 0 ? "border-s border-line ps-6 xl:ps-5" : ""
             }`}
           >
-            <span aria-hidden className="inline-block size-1.5 shrink-0 rounded-full bg-signal" />
-            {p}
+            <span aria-hidden className="mt-[0.6em] inline-block size-1.5 shrink-0 rounded-full bg-signal" />
+            <span className="text-balance">{p}</span>
           </li>
         ))}
       </ul>
