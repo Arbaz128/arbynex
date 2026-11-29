@@ -1,6 +1,7 @@
 // Generates /llms.txt and /llms-full.txt from the content files.
 import { agents } from "@/content/agents";
 import { cases } from "@/content/cases";
+import { homeServices, tryDemo } from "@/content/demos";
 import { faq } from "@/content/faq";
 import { home } from "@/content/home";
 import { plans, pricingFootnote, usd } from "@/content/pricing";
@@ -29,6 +30,12 @@ export function llmsTxt(): string {
     ...plans.map((p) => `- ${p.name}: ${price(p)}. ${p.forWho}.`),
     `- ${pricingFootnote}`,
     `- [Pricing page](${SITE_URL}/pricing)`,
+    "",
+    "## For home services",
+    `- [Missed-call text-back for plumbers and HVAC](${SITE_URL}/home-services): ${homeServices.lead}`,
+    "",
+    "## Try it",
+    `- [Try an agent trained on your website](${SITE_URL}/try): ${tryDemo.lead}`,
     "",
     "## Key pages",
     `- [Free AI audit](${SITE_URL}/audit)`,
@@ -61,6 +68,8 @@ export function llmsFullTxt(): string {
       "",
     );
   }
+  parts.push("## Missed-call text-back for home services", homeServices.lead, "", ...homeServices.steps.map((x, i) => `${i + 1}. ${x.title}: ${x.text}`), "", ...homeServices.rules.map((r) => `- ${r}`), "", ...homeServices.faq.map((f) => `Q: ${f.q}
+A: ${f.a}`), "");
   parts.push("## Work", ...cases.map((c) => `- [${c.name}](${SITE_URL}/work/${c.slug}): ${c.summary}`), "");
   parts.push("## FAQ", ...faq.map((f) => `Q: ${f.q}\nA: ${f.a}`), "");
   return parts.join("\n");

@@ -107,6 +107,11 @@ export const cases: CaseStudy[] = [
   },
 ];
 
+/** Meta description built only from the facts above. */
+export function caseDescription(c: CaseStudy): string {
+  return `${c.summary} A case study of what ARBYNEX built, how it works and the stack: ${c.stack.join(", ")}.`;
+}
+
 export function getCase(slug: string): CaseStudy | undefined {
   return cases.find((c) => c.slug === slug);
 }

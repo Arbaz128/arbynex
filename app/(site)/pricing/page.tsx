@@ -10,13 +10,10 @@ import { PageEvent } from "@/components/site/AgentPageView";
 import { Eyebrow, Section, SectionHeader } from "@/components/site/ui";
 import { JsonLd } from "@/components/site/JsonLd";
 import { breadcrumbSchema, faqSchema, graph } from "@/lib/schema";
+import { seo } from "@/content/seo";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Pricing",
-  description:
-    "Clear pricing for AI agents: Single Agent from $2,500 setup + $990/month, Agent Team from $5,000 + $2,490/month, Custom from $10,000. Monthly, cancel anytime.",
-  alternates: { canonical: "/pricing" },
-};
+export const metadata: Metadata = pageMeta(seo.pricing);
 
 function Cell({ v }: { v: boolean | string }) {
   if (typeof v === "string") return <span className="font-mono text-[13px] text-ink tabular">{v}</span>;

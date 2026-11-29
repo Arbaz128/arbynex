@@ -6,14 +6,11 @@ import { Logo } from "@/components/site/Logo";
 import { CtaBand } from "@/components/site/PageHero";
 import { Card, Eyebrow, Section, SectionHeader } from "@/components/site/ui";
 import { JsonLd } from "@/components/site/JsonLd";
-import { breadcrumbSchema, graph } from "@/lib/schema";
+import { aboutPageSchema, breadcrumbSchema, graph } from "@/lib/schema";
+import { seo } from "@/content/seo";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "About",
-  description:
-    "ARBYNEX is founded by Muhammad Arbaz, who has spent three years shipping production software for US clients. AI Agents as a Service, built properly.",
-  alternates: { canonical: "/about" },
-};
+export const metadata: Metadata = pageMeta(seo.about);
 
 const principles = [
   { n: "01", title: "Real numbers or no numbers.", text: "Every figure we show is real or clearly labelled as an example." },
@@ -33,7 +30,7 @@ const how = [
 export default function AboutPage() {
   return (
     <>
-      <JsonLd data={graph(breadcrumbSchema([{ name: "About", path: "/about" }]))} />
+      <JsonLd data={graph(aboutPageSchema(), breadcrumbSchema([{ name: "About", path: "/about" }]))} />
       <section data-hero aria-labelledby="page-title" className="relative overflow-hidden pb-16 pt-10 md:pb-24 md:pt-16">
         <div aria-hidden className="dot-grid pointer-events-none absolute inset-0" />
         <div className="container-site relative grid items-center gap-12 md:grid-cols-12">

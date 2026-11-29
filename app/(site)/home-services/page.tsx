@@ -7,19 +7,23 @@ import { SceneVideo } from "@/components/site/SceneVideo";
 import { MissedCallDemo } from "@/components/site/demos/MissedCallDemo";
 import { Card, Section, SectionHeader } from "@/components/site/ui";
 import { JsonLd } from "@/components/site/JsonLd";
-import { breadcrumbSchema, graph } from "@/lib/schema";
+import { FaqList } from "@/components/site/home/Sections2";
+import { breadcrumbSchema, faqSchema, graph, pageServiceSchema } from "@/lib/schema";
+import { seo } from "@/content/seo";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Missed-call text-back for home services",
-  description:
-    "For plumbers, HVAC and home services: every missed call gets a text back in seconds, the job is qualified and booked into your calendar. Try the live demo.",
-  alternates: { canonical: "/home-services" },
-};
+export const metadata: Metadata = pageMeta(seo.homeServices);
 
 export default function HomeServicesPage() {
   return (
     <>
-      <JsonLd data={graph(breadcrumbSchema([{ name: "Home services", path: "/home-services" }]))} />
+      <JsonLd
+        data={graph(
+          pageServiceSchema({ path: seo.homeServices.path, name: "Missed-call text-back for home services", description: seo.homeServices.description, audience: "Plumbers, HVAC and home service businesses" }),
+          faqSchema(h.faq),
+          breadcrumbSchema([{ name: "Home services", path: "/home-services" }]),
+        )}
+      />
       <PageHero
         eyebrow={h.eyebrow}
         title={h.h1}
@@ -70,6 +74,17 @@ export default function HomeServicesPage() {
             <Check size={20} strokeWidth={1.5} aria-hidden className="mt-0.5 shrink-0 text-accent" />
             {h.works}
           </p>
+        </div>
+      </Section>
+
+      <Section surface="paper" labelledBy="hs-faq-title">
+        <div className="grid gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <SectionHeader id="hs-faq-title" eyebrow="FAQ" title={h.faqTitle} surface="paper" />
+          </div>
+          <div className="lg:col-span-8">
+            <FaqList items={h.faq} />
+          </div>
         </div>
       </Section>
 

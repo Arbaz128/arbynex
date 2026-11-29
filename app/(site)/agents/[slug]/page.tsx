@@ -6,6 +6,7 @@ import { ArrowRight, Check, ShieldCheck } from "lucide-react";
 import { agents, getAgent, type Agent } from "@/content/agents";
 import { rowsForAgent } from "@/content/agent-log";
 import { agentPricePointer } from "@/content/pricing";
+import { pageMeta } from "@/lib/seo";
 import { AgentIcon } from "@/components/site/AgentIcon";
 import { AgentLog } from "@/components/site/AgentLog";
 import { AgentExample } from "@/components/site/AgentExample";
@@ -28,12 +29,7 @@ export async function generateMetadata({ params }: PageProps<"/agents/[slug]">):
   const { slug } = await params;
   const a = getAgent(slug);
   if (!a) return {};
-  return {
-    title: a.name,
-    description: a.metaDescription,
-    alternates: { canonical: `/agents/${a.slug}` },
-    openGraph: { title: `${a.name} · ARBYNEX`, description: a.metaDescription },
-  };
+  return pageMeta({ title: a.seoTitle, description: a.metaDescription, path: `/agents/${a.slug}` }, { ownImage: true });
 }
 
 export default async function AgentPage({ params }: PageProps<"/agents/[slug]">) {

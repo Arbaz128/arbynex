@@ -1,12 +1,10 @@
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/site/LegalPage";
 import { site } from "@/content/site";
+import { seo } from "@/content/seo";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Privacy",
-  description: "How ARBYNEX handles information from the audit form, the site agent, analytics, email and booking.",
-  alternates: { canonical: "/privacy" },
-};
+export const metadata: Metadata = pageMeta(seo.privacy);
 
 // TODO(arbaz): have this reviewed
 export default function PrivacyPage() {
